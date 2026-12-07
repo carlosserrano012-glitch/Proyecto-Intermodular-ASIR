@@ -6,6 +6,8 @@ La arquitectura se plantea para un laboratorio académico formado por cuatro má
 
 La solución separará la red interna del hotel (`HOTEL-LAN`) de la red NAT utilizada por el cliente externo. El servidor deberá disponer, además, de conectividad saliente a Internet para actualizaciones y para establecer el túnel HTTPS temporal durante las demostraciones externas. La configuración concreta de adaptadores dependerá del hipervisor.
 
+![Arquitectura de red del Hotel Perales](assets/img/Diagrama_de_red_del_hotel_con_Cloudflare.png)
+
 ```text
                          INTERNET
                             |
