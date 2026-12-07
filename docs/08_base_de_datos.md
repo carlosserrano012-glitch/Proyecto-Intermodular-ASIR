@@ -145,3 +145,110 @@ Este componente permitirá que el equipo `W10-CLIENTE` pueda acceder a la web de
 El túnel apuntará exclusivamente al sitio público de IIS. La zona administrativa, Active Directory, DNS interno, SMB y MariaDB permanecerán sin acceso desde Internet.
 
 Esta funcionalidad tendrá únicamente fines demostrativos y de pruebas, no se utilizará como sistema de producción.
+
+# 2. Diagrama de casos de uso – Hotel Perales
+
+El siguiente diagrama representa las principales funcionalidades del sistema propuesto para el **Hotel Perales** y los diferentes perfiles de usuario que interactuarán con él.
+
+![Diagrama de casos de uso](https://raw.githubusercontent.com/carlosserrano012-glitch/Proyecto-Intermodular-ASIR/main/assets/img/DiagramaDeCasosDeUso.png)
+
+Se identifican cuatro actores principales: **cliente, personal de recepción, dirección y administrador del sistema**. Cada uno dispone de diferentes funcionalidades en función de sus responsabilidades y de los permisos de acceso establecidos.
+
+---
+
+## 2.1. Identificación de los actores
+
+### Cliente
+
+Representa a cualquier persona que accede a la página web pública del hotel. No necesita disponer de una cuenta ni pertenecer al dominio para utilizar las funcionalidades públicas.
+
+**Principales acciones:**
+
+- Consultar información del hotel.
+- Consultar las habitaciones disponibles.
+- Consultar la disponibilidad de las habitaciones.
+- Enviar una solicitud de reserva mediante el formulario web.
+
+### Personal de recepción
+
+Representa a los trabajadores encargados de atender y gestionar las solicitudes de reserva. Accederán a la aplicación desde un equipo interno autorizado.
+
+**Principales acciones:**
+
+- Iniciar sesión en la zona de administración.
+- Consultar las solicitudes recibidas.
+- Gestionar las solicitudes de reserva.
+- Actualizar el estado de las solicitudes.
+- Gestionar los datos de los clientes.
+- Gestionar las habitaciones registradas en el sistema.
+
+La gestión de solicitudes incluye su revisión y las operaciones necesarias para su seguimiento. La actualización del estado permite indicar si una solicitud está pendiente, confirmada, rechazada o cancelada.
+
+### Dirección
+
+Representa al personal responsable de la supervisión y consulta de la información administrativa del establecimiento.
+
+**Principales acciones:**
+
+- Iniciar sesión en la aplicación.
+- Consultar información general del sistema.
+- Consultar las solicitudes de reserva.
+- Consultar la documentación almacenada en las carpetas compartidas a las que tenga acceso.
+
+### Administrador del sistema
+
+Es el responsable del mantenimiento y la administración de la infraestructura informática del proyecto.
+
+**Principales acciones:**
+
+- Administrar usuarios, grupos y equipos mediante Active Directory.
+- Gestionar los permisos y las carpetas compartidas.
+- Configurar y mantener los servicios de red y web.
+- Realizar copias de seguridad y restauraciones.
+- Revisar los registros y eventos del sistema.
+- Aplicar políticas de seguridad a los equipos y usuarios.
+
+---
+
+## 2.2. Descripción general del funcionamiento
+
+El funcionamiento del sistema se divide principalmente en dos entornos: la **aplicación web** y la **infraestructura informática interna**.
+
+Por un lado, los clientes podrán acceder a la zona pública de la aplicación para consultar información del hotel, visualizar las habitaciones y comprobar su disponibilidad. También podrán enviar solicitudes de reserva mediante un formulario web. Estas solicitudes quedarán almacenadas en la base de datos MariaDB con estado pendiente hasta que sean revisadas por el personal autorizado.
+
+Por otro lado, el personal de recepción y dirección accederá a las funcionalidades internas que tenga autorizadas mediante la zona de administración de la aplicación y los recursos compartidos de la infraestructura.
+
+El personal de recepción será el encargado de revisar y gestionar las solicitudes recibidas, actualizar sus estados y mantener la información de clientes y habitaciones.
+
+La dirección podrá consultar la información y las solicitudes de reserva, además de acceder a la documentación compartida que le corresponda.
+
+Por último, el administrador del sistema tendrá responsabilidades centradas en la configuración, el mantenimiento y la seguridad de los servicios informáticos, así como en la administración de usuarios y equipos mediante Active Directory.
+
+---
+
+## 2.3. Organización de las funcionalidades
+
+Las funcionalidades representadas en el diagrama se agrupan según el tipo de usuario:
+
+| Perfil | Funcionalidades principales |
+|---|---|
+| **Cliente** | Consultar información del hotel, visualizar habitaciones, comprobar disponibilidad y enviar solicitudes de reserva. |
+| **Recepción** | Consultar y gestionar solicitudes, actualizar estados y mantener los datos de clientes y habitaciones. |
+| **Dirección** | Consultar información del sistema y solicitudes de reserva, además de acceder a la documentación compartida autorizada. |
+| **Administrador del sistema** | Mantener la infraestructura, gestionar usuarios y permisos, configurar servicios, aplicar medidas de seguridad y realizar copias de respaldo. |
+
+---
+
+## 2.4. Consideraciones de acceso y seguridad
+
+El acceso a las funcionalidades estará limitado según el perfil y las responsabilidades de cada actor.
+
+La zona pública podrá utilizarse sin autenticación, ya que está destinada a los visitantes de la web. En cambio, la zona de administración requerirá iniciar sesión mediante las cuentas propias de la aplicación.
+
+La autenticación de la aplicación web será independiente de Active Directory. Este último se utilizará para gestionar las cuentas de Windows, los grupos y los equipos internos del laboratorio.
+
+Además, los permisos de acceso a las carpetas compartidas se establecerán mediante grupos de Active Directory, evitando que los usuarios puedan consultar documentación que no les corresponda.
+
+Las funciones de administración técnica estarán reservadas al administrador del sistema, con el objetivo de mantener la seguridad y el correcto funcionamiento de la infraestructura.
+
+Por último, se utilizarán datos ficticios durante las pruebas, ya que se trata de una simulación académica que no estará conectada a los sistemas reales del Hotel Perales.
