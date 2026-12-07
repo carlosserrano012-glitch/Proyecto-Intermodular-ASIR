@@ -7,3 +7,5 @@ nav:
   - Alcance: 03_alcance.md
   - Requisitos: 04_requisitos.md
   - Matriz de trazabilidad: 05_matriz_trazabilidad.md
+  - Arquitectura técnica: 06_arquitectura_tecnica.md
+  - Plan de implementación: 07_plan_implementacion_y_pruebas.md
