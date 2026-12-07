@@ -26,8 +26,8 @@ La solución separará la red interna del hotel (`HOTEL-LAN`) de la red NAT util
                                       | MariaDB + SMB + GPO        |
                                       +-------------+--------------+
                                                     |
-                         RED INTERNA HOTEL-LAN       |
-                         192.168.50.0/24             |
+                         RED INTERNA HOTEL-LAN      |
+                         192.168.50.0/24            |
                   +-----------------+---------------+----------------+
                   |                 |                                |
            +------+-------+  +------+--------+                +------+------+
