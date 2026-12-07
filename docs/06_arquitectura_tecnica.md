@@ -8,37 +8,6 @@ La solución separará la red interna del hotel (`HOTEL-LAN`) de la red NAT util
 
 ![Arquitectura de red del Hotel Perales](https://raw.githubusercontent.com/carlosserrano012-glitch/Proyecto-Intermodular-ASIR/main/assets/img/Diagrama_de_red_del_hotel_con_Cloudflare.png)
 
-```text
-                         INTERNET
-                            |
-             +--------------+-------------------+
-             |                                  |
-      +--------------+                 +----------------------+
-      | W10-CLIENTE  |                 | Cloudflare            |
-      | Windows 10   | -- HTTPS -----> | URL *.trycloudflare   |
-      | NAT externa  |                 | Quick Tunnel          |
-      | No dominio   |                 +----------+-----------+
-      +--------------+                            ^
-                                                  | conexión saliente cifrada
-                                                  | cloudflared en SRV-HOTEL
-                                      +-----------+----------------+
-                                      | SRV-HOTEL                   |
-                                      | Windows Server 2022        |
-                                      | AD DS + DNS + IIS + PHP    |
-                                      | MariaDB + SMB + GPO        |
-                                      +-------------+--------------+
-                                                    |
-                         RED INTERNA HOTEL-LAN      |
-                         192.168.50.0/24            |
-                  +-----------------+---------------+----------------+
-                  |                 |                                |
-           +------+-------+  +------+--------+                +------+------+
-           | W10-RECEPCION|  | W10-DIRECCION|                | SRV-HOTEL   |
-           | Windows 10   |  | Windows 10   |                | 192.168.50.10|
-           | Dominio      |  | Dominio      |                | Servicios   |
-           +--------------+  +--------------+                +-------------+
-```
-
 El recorrido externo correcto es el siguiente: `W10-CLIENTE` abre la URL pública de Cloudflare; el proceso `cloudflared`, ejecutado en `SRV-HOTEL`, mantiene una conexión saliente con Cloudflare y entrega las solicitudes al sitio público de IIS. El equipo externo no se conecta directamente a la red interna ni al dominio.
 
 La web pública se consultará desde el equipo externo mediante la URL temporal del túnel. La zona de administración se consultará desde los equipos internos mediante una dirección/puerto de IIS limitado a `HOTEL-LAN`. El túnel no deberá apuntar a la zona de administración.
