@@ -2,56 +2,56 @@
 
 ## 1.1. Título del reto
 
-Diseño e implementación de una infraestructura virtualizada y plataforma web para la gestión de reservas del Hotel Vértigo 1958.
+Diseño e implementación de una infraestructura informática virtualizada y una plataforma web para apoyar la gestión de reservas del Hotel Perales de Talavera de la Reina.
 
 ## 1.2. Contexto
 
-El Hotel Vértigo 1958 es un pequeño establecimiento del sector hotelero que ofrece alojamiento y diferentes servicios a sus clientes.
+El Hotel Perales es un establecimiento hotelero situado en la Avenida Pío XII, 3, 45600, Talavera de la Reina (Toledo). En su página web oficial publica información general del alojamiento, sus instalaciones, los datos de contacto y la información necesaria para solicitar una reserva. El establecimiento indica que las reservas deben realizarse por teléfono y que no se reservan habitaciones online. También facilita el teléfono 925 803 900 y el correo electrónico de contacto para consultas y reservas ([web oficial](https://www.hotelperales.es/); [página de reservas](https://www.hotelperales.es/reservas-hotel-perales-talavera); [localización y contacto](https://www.hotelperales.es/localizacion-y-contacto-hotel-perales-talavera)).
 
-La gestión del establecimiento cuenta con personal administrativo encargado de gestionar las reservas y atender las solicitudes de los clientes. Actualmente, gran parte de estas tareas se realizan de forma manual.
+La presencia de una web informativa permite consultar datos básicos del hotel, pero no ofrece al visitante un proceso propio para consultar disponibilidad y enviar una solicitud de reserva online. Por tanto, existe una oportunidad de mejora en el canal digital de atención al cliente.
 
-Las reservas se realizan principalmente por teléfono y posteriormente el personal registra la información en hojas de cálculo y documentos de texto.
+Según las observaciones iniciales facilitadas para este proyecto, parte de la gestión administrativa y económica se apoya en anotaciones y registros manuales, entre ellos un libro de cuentas. Esta información se utilizará como punto de partida académico y deberá contrastarse directamente con el establecimiento antes de considerarla una descripción exhaustiva de sus procedimientos internos.
 
-El hotel busca modernizar su sistema de gestión y disponer de una infraestructura tecnológica que permita centralizar la información y facilitar la gestión de las reservas.
-
-Esta situación constituye el punto de partida para el desarrollo del proyecto.
-
-El desarrollo de este proyecto permitirá al hotel disponer de una solución tecnológica más organizada, eficiente y accesible, adaptada a sus necesidades actuales y preparada para futuras mejoras.
+El proyecto plantea una solución de laboratorio que permita estudiar cómo una infraestructura centralizada y una aplicación web podrían facilitar la gestión de solicitudes de reserva y la organización de la información. No se realizará una conexión con los sistemas reales del Hotel Perales ni se modificarán sus servicios actuales.
 
 ## 1.3. Problemática o necesidad
 
-Actualmente, el Hotel Vértigo 1958 depende en gran medida de procedimientos manuales para gestionar la información relacionada con sus reservas.
+La página oficial del Hotel Perales indica expresamente que no se realizan reservas online y dirige al usuario al teléfono o al correo electrónico para solicitar información y reservar. La web desempeña, por tanto, una función principalmente informativa y de contacto, sin un formulario o motor propio de reserva disponible para el visitante ([reservas del Hotel Perales](https://www.hotelperales.es/reservas-hotel-perales-talavera)).
 
-Las reservas se realizan principalmente mediante llamadas telefónicas y posteriormente la información se registra en diferentes documentos de Word y hojas de cálculo de Excel. Esto provoca que los datos puedan encontrarse repartidos entre distintos archivos.
+Además, de acuerdo con las observaciones iniciales aportadas para el proyecto, determinadas tareas de registro y control se realizan mediante documentación y anotaciones manuales, incluido un libro de cuentas. La combinación de procedimientos manuales y ausencia de un canal propio de solicitud online puede dificultar la consulta centralizada, la actualización de los datos y el seguimiento de las solicitudes.
 
-Esta situación dificulta la consulta y organización de la información y aumenta el riesgo de introducir datos incorrectos o duplicados.
+La necesidad que aborda el proyecto es diseñar una solución que permita:
 
-Además, el hotel no dispone actualmente de un sistema centralizado para gestionar la información de clientes, habitaciones y reservas, ni de una alternativa online para que los clientes puedan consultar las habitaciones y solicitar una reserva.
+- Centralizar los datos de clientes, habitaciones y solicitudes de reserva.
+- Facilitar que un visitante envíe una solicitud de reserva desde una página web.
+- Proporcionar al personal una zona de administración para revisar y actualizar las solicitudes.
+- Organizar los usuarios y equipos internos mediante Active Directory.
+- Proteger la información mediante permisos, políticas de seguridad y copias de respaldo.
 
-Por tanto, existe la necesidad de mejorar la forma en la que se organiza, consulta y gestiona esta información, reduciendo la dependencia de procedimientos manuales.
+La solución será una simulación académica. No se presupone que el hotel carezca de cualquier otro sistema informático interno: el análisis se limita a la información pública consultada y a las observaciones iniciales indicadas para este trabajo.
 
 ## 1.4. Objetivos
 
 ### Objetivo general
 
-Implementar una infraestructura virtualizada que permita centralizar la gestión de reservas del Hotel Vértigo 1958.
+Diseñar e implementar, en un entorno virtualizado de laboratorio, una infraestructura basada en Windows Server 2022 y Windows 10 que centralice la administración de usuarios y equipos y aloje una plataforma web con base de datos para gestionar solicitudes de reserva del Hotel Perales.
 
 ### Objetivos específicos
 
-1. Diseñar una infraestructura informática adecuada.
-2. Crear un entorno virtualizado mediante Docker para los diferentes servicios.
-3. Instalar y configurar un sistema Linux para los servicios.
-4. Implementar un servidor web para alojar la web del hotel.
-5. Crear una base de datos para almacenar la información de clientes, habitaciones y reservas.
-6. Crear una página web para el hotel.
-7. Permitir que los clientes puedan consultar las habitaciones y realizar solicitudes de reserva.
-8. Crear una zona de administración para gestionar la información.
-9. Configurar los servicios de red necesarios para el funcionamiento de la infraestructura.
-10. Implementar medidas básicas de seguridad para proteger los servicios y la información almacenada.
-11. Configurar un sistema de copias de seguridad de la base de datos y de la información importante.
-12. Automatizar determinadas tareas de mantenimiento mediante scripts.
-13. Documentar la infraestructura, configuración y procedimientos.
-14. Facilitar la futura ampliación del sistema.
+1. Diseñar una red de laboratorio para comunicar el servidor y el equipo cliente.
+2. Instalar y configurar Windows Server 2022 con una dirección IP fija.
+3. Implementar Active Directory Domain Services para centralizar las cuentas del personal y la administración del equipo cliente.
+4. Configurar DNS y, si la red de laboratorio lo requiere, DHCP.
+5. Unir el equipo Windows 10 al dominio y comprobar el inicio de sesión con cuentas de dominio.
+6. Configurar IIS como servidor web.
+7. Instalar PHP para ejecutar la aplicación web y MariaDB como sistema gestor de bases de datos.
+8. Desarrollar o configurar una web que permita consultar información de habitaciones y enviar solicitudes de reserva.
+9. Crear una zona de administración protegida para consultar y actualizar clientes, habitaciones y solicitudes.
+10. Configurar un recurso compartido de archivos con permisos asignados mediante grupos.
+11. Aplicar medidas de seguridad mediante directivas de grupo, permisos, firewall, protección antimalware y contraseñas seguras.
+12. Establecer copias de seguridad de la base de datos y de los archivos importantes y comprobar su restauración.
+13. Registrar y revisar los eventos y los registros de acceso relevantes.
+14. Documentar la instalación, configuración, pruebas e incidencias de la infraestructura.
 
 ## 1.5. Interesados
 
@@ -59,25 +59,16 @@ Los principales interesados del proyecto son las personas que participan en la g
 
 | Interesado | Relación con el proyecto | Necesidad principal |
 |---|---|---|
-| Propietario del hotel | Cliente y responsable del proyecto | Reducir el trabajo manual y mejorar la gestión |
-| Personal administrativo | Usuarios del sistema | Gestionar las reservas y consultar la información |
-| Clientes del hotel | Usuarios de la plataforma web | Consultar información y solicitar reservas |
-| Responsable del proyecto | Diseño e implementación | Desarrollar y documentar la solución |
-| Proveedor de Internet | Proporciona conectividad | Disponer de una conexión adecuada |
-| Empresa de mantenimiento informático | Soporte posterior | Mantener y solucionar problemas de la infraestructura |
-## 1.6. Mapa de interesados
+| Dirección o propiedad del hotel | Beneficiario potencial de la solución | Mejorar la organización y el seguimiento de las solicitudes de reserva |
+| Personal de recepción y administración | Usuarios internos de la solución | Consultar y gestionar los datos y las solicitudes desde un punto central |
+| Clientes del hotel | Usuarios de la web propuesta | Consultar información y enviar solicitudes de reserva online |
+| Responsable del proyecto | Diseño, configuración y documentación | Desarrollar y justificar la solución técnica |
+| Administrador del sistema | Administración de la infraestructura | Mantener usuarios, equipos, servicios, permisos y copias de seguridad |
 
-El mapa de interesados permite identificar el nivel de influencia y de interés que tiene cada participante en el desarrollo del proyecto. Esta clasificación ayuda a determinar a quién debemos prestar mayor atención durante su realización.
+## 1.6. Fuentes de información del establecimiento
 
-| Interesado | Nivel de influencia | Nivel de interés |
-|---|---|---|
-| Propietario del hotel | Alto | Alto |
-| Personal administrativo | Medio | Alto |
-| Clientes del hotel | Medio | Alto |
-| Responsable del proyecto | Alto | Alto |
-| Proveedor de Internet | Bajo | Medio |
-| Empresa de mantenimiento informático | Medio | Medio |
+- [Web oficial del Hotel Perales](https://www.hotelperales.es/).
+- [Información de reservas](https://www.hotelperales.es/reservas-hotel-perales-talavera).
+- [Localización y contacto](https://www.hotelperales.es/localizacion-y-contacto-hotel-perales-talavera).
 
-Los interesados con un nivel alto de influencia e interés requieren una comunicación y seguimiento continuos. El propietario y el responsable del proyecto son especialmente importantes para tomar decisiones y comprobar que se cumplen los objetivos establecidos.
-
-Por otro lado, el personal administrativo y los clientes son fundamentales para conocer las necesidades de uso de la plataforma. Los proveedores y las empresas de mantenimiento intervienen principalmente en aspectos técnicos de la infraestructura.
+La información pública de dirección, teléfono y procedimiento de reserva se ha consultado el 7 de diciembre de 2026. Las observaciones sobre los registros manuales y el libro de cuentas proceden de la información inicial facilitada para el proyecto, no de la web pública.
