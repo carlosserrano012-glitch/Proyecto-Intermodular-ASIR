@@ -9,10 +9,10 @@ Los requisitos funcionales definen las funciones que deberá proporcionar el sis
 | RF01 | El sistema deberá permitir registrar clientes de prueba. | Alta |
 | RF02 | El sistema deberá permitir consultar y modificar los datos de los clientes. | Alta |
 | RF03 | El sistema deberá permitir registrar y modificar habitaciones de prueba. | Alta |
-| RF04 | El sistema deberá permitir consultar la disponibilidad calculada a partir de los datos de prueba. | Alta |
-| RF05 | El sistema deberá permitir enviar solicitudes de reserva desde la web pública. | Alta |
+| RF04 | El sistema deberá permitir consultar la disponibilidad de una o varias habitaciones para unas fechas determinadas, a partir de los datos de prueba. | Alta |
+| RF05 | El sistema deberá permitir enviar solicitudes de reserva desde la web pública, seleccionando una o varias habitaciones para las mismas fechas. | Alta |
 | RF06 | El sistema deberá permitir consultar, modificar y cancelar solicitudes existentes. | Alta |
-| RF07 | El sistema deberá almacenar clientes, habitaciones y solicitudes en una base de datos MariaDB. | Alta |
+| RF07 | El sistema deberá almacenar en MariaDB los clientes, las habitaciones, las solicitudes, los detalles de las habitaciones incluidas y las cuentas de la aplicación. | Alta |
 | RF08 | El sistema deberá disponer de una plataforma web pública accesible mediante un navegador, también desde una red externa durante la demostración. | Alta |
 | RF09 | El sistema deberá disponer de una zona de administración protegida y accesible únicamente desde la red interna. | Alta |
 | RF10 | El sistema deberá permitir realizar copias de seguridad de la base de datos y de los archivos importantes. | Alta |
@@ -21,6 +21,7 @@ Los requisitos funcionales definen las funciones que deberá proporcionar el sis
 | RF13 | El sistema deberá permitir acceder a una carpeta compartida con permisos diferenciados por grupos. | Media |
 | RF14 | El sistema deberá permitir consultar los registros básicos de acceso y los eventos relevantes para las pruebas. | Media |
 | RF15 | El equipo Windows 10 externo deberá poder acceder a la web pública desde una red distinta de `HOTEL-LAN`, mediante la URL HTTPS temporal del túnel. | Alta |
+| RF16 | Una misma solicitud de reserva podrá incluir una o varias habitaciones, que compartirán las mismas fechas de entrada y salida. | Alta |
 
 Las solicitudes enviadas desde la web quedarán inicialmente en estado pendiente. La aplicación de prueba no confirmará automáticamente una reserva real ni se conectará con el inventario del hotel.
 
@@ -89,3 +90,4 @@ Los requisitos se clasificarán según su importancia para el funcionamiento del
 - Windows 10 alcanzó el fin de soporte general el 14 de octubre de 2025. Para el laboratorio se utilizará únicamente con fines educativos y en una red controlada; para un equipo que se utilice de forma habitual o real se recomienda sustituirlo por Windows 11 Pro o una edición de Windows que siga recibiendo soporte ([información oficial de Microsoft](https://support.microsoft.com/es-es/windows/windows-10-support-has-ended-on-october-14-2025)).
 - La instalación del rol DHCP deberá evitar conflictos con el DHCP del router o del hipervisor. DHCP, si se utiliza, se configurará únicamente para `HOTEL-LAN`; la red NAT de `W10-CLIENTE` utilizará su propio servicio DHCP.
 - Para ejecutar el túnel desde `SRV-HOTEL`, el servidor necesitará conectividad saliente a Internet. La interfaz conectada a `HOTEL-LAN` conservará la dirección fija y será la utilizada por los equipos del dominio para DNS. Si se añade una segunda interfaz NAT al servidor, deberá evitarse que registre su dirección externa en el DNS de Active Directory.
+
