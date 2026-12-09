@@ -431,3 +431,58 @@ El script SQL incluye las siguientes comprobaciones para mantener la coherencia 
 Cuando se elimina una reserva, también se eliminan sus filas de `detalle_reservas`. En cambio, no se permite eliminar un cliente que tenga reservas relacionadas ni una habitación que aparezca en un detalle. Si se elimina un usuario que figura como responsable de una reserva, la reserva se conserva y el campo `id_usuario_gestion` queda vacío.
 
 Hay dos comprobaciones que debe realizar la aplicación PHP: asegurarse de que cada reserva se cree con al menos una habitación y comprobar que las habitaciones seleccionadas estén disponibles para las fechas solicitadas. El script SQL no impide por sí solo que se creen reservas de distintas solicitudes para la misma habitación en fechas que se solapen.
+
+# 4. Selección de tecnologías y diseño de la arquitectura
+
+Para desarrollar el proyecto se han seleccionado tecnologías que permiten construir la aplicación web y gestionar la infraestructura del Hotel Perales.
+
+### 4.1. Tecnologías seleccionadas
+
+| Elemento | Tecnología | Uso en el proyecto |
+|---|---|---|
+| Lenguaje de programación | PHP | Desarrollo de la aplicación web y conexión con la base de datos. |
+| Lenguajes web | HTML y CSS | Estructura y diseño visual de las páginas. |
+| Lenguaje de bases de datos | SQL | Creación y gestión de tablas, relaciones y consultas. |
+| Sistema gestor de bases de datos | MariaDB | Almacenamiento de clientes, habitaciones y reservas. |
+| Administración de la base de datos | phpMyAdmin | Gestión de MariaDB mediante una interfaz gráfica. |
+| Servidor web | IIS | Alojamiento de la aplicación web en Windows Server. |
+| Sistema operativo del servidor | Windows Server 2022 | Administración de la infraestructura y alojamiento de los servicios. |
+| Sistemas operativos cliente | Windows 10 | Equipos de recepción, dirección y simulación de acceso externo. |
+
+### 4.2. Servicios necesarios
+
+El servidor Windows Server 2022 contará con los siguientes servicios y componentes:
+
+- **Active Directory Domain Services (AD DS):** administración centralizada de usuarios, grupos y equipos internos.
+- **DNS:** resolución de nombres del dominio y de los servicios internos.
+- **IIS y PHP mediante FastCGI:** alojamiento y ejecución de la aplicación web.
+- **MariaDB:** almacenamiento de la información de la aplicación.
+- **SMB:** gestión de carpetas compartidas para recepción y dirección.
+- **Windows Server Backup y Programador de tareas:** realización de copias de seguridad de archivos y de la base de datos.
+- **Cloudflare Quick Tunnel:** acceso externo temporal a la zona pública de la aplicación durante las demostraciones.
+
+### 4.3. Justificación y viabilidad
+
+Se han elegido estas tecnologías porque permiten desarrollar la aplicación web y gestionar los servicios del hotel desde un único servidor.
+
+PHP y SQL permiten trabajar con la aplicación y su base de datos, mientras que MariaDB ofrece un sistema relacional adecuado para organizar la información mediante tablas y relaciones. phpMyAdmin facilita la administración de la base de datos.
+
+Por otro lado, IIS y Windows Server 2022 permiten centralizar los servicios web y de infraestructura. Los equipos con Windows 10 servirán para comprobar el funcionamiento desde los puestos de recepción, dirección y el acceso externo.
+
+La solución se considera viable para el proyecto académico, ya que aprovecha las máquinas virtuales y los recursos previstos, sin necesidad de incorporar servidores adicionales.
+
+# 5. Organización del desarrollo colaborativo
+
+El desarrollo del proyecto se organizará mediante un repositorio compartido en GitHub, que permitirá mantener el código y la documentación actualizados.
+
+### 5.1. Organización del repositorio
+
+El repositorio contendrá los archivos de la aplicación web, los scripts de la base de datos y la documentación del proyecto. Se mantendrán separados para facilitar su localización y mantenimiento.
+
+### 5.2. Gestión de los cambios en la base de datos
+
+La estructura de MariaDB se mantendrá mediante un archivo SQL que contendrá las instrucciones de creación de la base de datos y sus tablas.
+
+Cuando se realicen modificaciones en la estructura, se actualizará el archivo `.sql` y se subirá la nueva versión a GitHub. De esta manera, todos los integrantes podrán disponer de la misma versión de la base de datos.
+
+Antes de utilizar los cambios, se comprobará que el script se ejecuta correctamente en MariaDB y que las tablas y relaciones funcionan como se espera.
