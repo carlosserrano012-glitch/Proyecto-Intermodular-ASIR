@@ -7,7 +7,7 @@ El proyecto comprenderá el diseño e implementación, en un entorno virtualizad
 Las principales funcionalidades serán:
 
 - Consulta de información básica y habitaciones de ejemplo.
-- Envío de solicitudes de reserva mediante un formulario web.
+- Envío de solicitudes de reserva mediante un formulario web, pudiendo seleccionar una o varias habitaciones para las mismas fechas.
 - Registro de clientes y sus datos de contacto ficticios.
 - Gestión de habitaciones de prueba.
 - Consulta de solicitudes recibidas.
@@ -19,7 +19,7 @@ Las principales funcionalidades serán:
 - Acceso de prueba a la web pública desde un equipo que no pertenece al dominio y se encuentra en otra red.
 - Configuración de servicios de red, medidas de seguridad y copias de respaldo.
 
-La aplicación será una demostración académica. El envío de un formulario generará una solicitud pendiente; no confirmará automáticamente la disponibilidad ni realizará una reserva real en los sistemas del Hotel Perales.
+La aplicación será una demostración académica. El envío de un formulario generará una solicitud pendiente; no confirmará automáticamente la disponibilidad ni realizará una reserva real en los sistemas del Hotel Perales. Una solicitud podrá incluir varias habitaciones, que compartirán las mismas fechas de entrada y salida.
 
 ## 3.2. Alcance técnico
 
@@ -41,7 +41,7 @@ Se configurarán los siguientes servicios y componentes:
 - **Directivas de grupo (GPO):** políticas de contraseñas, bloqueo de sesión y restricciones básicas de seguridad para los equipos del dominio.
 - **Firewall de Windows y Microsoft Defender:** protección del servidor y de los equipos cliente.
 - **Copias de seguridad:** copia programada de la base de datos y de los archivos relevantes.
-- **Cloudflare Quick Tunnel:** opción de publicación temporal de la web pública mediante HTTPS para comprobar el acceso desde `W10-CLIENTE` u otra red externa.
+- **Cloudflare Quick Tunnel:** publicación temporal de la web pública mediante HTTPS durante la demostración desde `W10-CLIENTE` u otra red externa.
 
 Los servicios se instalarán directamente en Windows Server 2022. No se utilizará Docker en esta versión del proyecto, ya que el diseño se basa en los roles y servicios de Windows Server.
 
@@ -64,7 +64,7 @@ Las principales fases serán:
 9. Creación de la base de datos y de la aplicación web pública y administrativa.
 10. Configuración de recursos compartidos y permisos diferenciados.
 11. Aplicación de medidas de seguridad y copias de respaldo.
-12. Configuración opcional del túnel HTTPS y prueba desde la red externa.
+12. Configuración del túnel HTTPS temporal y prueba desde la red externa.
 13. Pruebas de funcionamiento, permisos, conectividad y restauración.
 14. Documentación final y preparación de la defensa.
 
@@ -80,7 +80,7 @@ Para desarrollar el proyecto serán necesarios los siguientes recursos:
 - Active Directory Domain Services y DNS.
 - IIS y PHP para la aplicación web.
 - MariaDB como sistema gestor de bases de datos.
-- `cloudflared` para la demostración externa opcional mediante Quick Tunnel.
+- `cloudflared` para la demostración externa mediante Quick Tunnel.
 - Herramientas de administración de Windows Server y MariaDB.
 - Un segundo disco virtual o destino separado para las copias de seguridad, si los recursos del equipo lo permiten.
 - Git y GitHub para el control de versiones y documentación.
@@ -99,5 +99,6 @@ El proyecto no contempla inicialmente:
 - La migración de datos reales de clientes, trabajadores o proveedores.
 - La creación de una aplicación móvil.
 - La integración de los inicios de sesión de la web con Active Directory.
+- La selección de fechas diferentes para cada habitación dentro de una misma solicitud; las habitaciones agrupadas en una solicitud compartirán las mismas fechas.
 
 El acceso público estable para el hotel sería una ampliación futura. Requeriría autorización del establecimiento, un análisis de seguridad y una solución de publicación y alojamiento apropiada. El túnel temporal se utilizará únicamente para demostrar el funcionamiento de la web pública, no como solución de producción.
