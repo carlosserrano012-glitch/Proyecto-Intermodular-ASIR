@@ -38,3 +38,19 @@ PHP y SQL permiten trabajar con la aplicación y su base de datos, mientras que 
 Por otro lado, IIS y Windows Server 2022 permiten centralizar los servicios web y de infraestructura. Los equipos con Windows 10 servirán para comprobar el funcionamiento desde los puestos de recepción, dirección y el acceso externo.
 
 La solución se considera viable para el proyecto académico, ya que aprovecha las máquinas virtuales y los recursos previstos, sin necesidad de incorporar servidores adicionales.
+
+# 2. Organización del desarrollo colaborativo
+
+El desarrollo del proyecto se organizará mediante un repositorio compartido en GitHub, que permitirá mantener el código y la documentación actualizados.
+
+### 2.1. Organización del repositorio
+
+El repositorio contendrá los archivos de la aplicación web, los scripts de la base de datos y la documentación del proyecto. Se mantendrán separados para facilitar su localización y mantenimiento.
+
+### 2.2. Gestión de los cambios en la base de datos
+
+La estructura de MariaDB se mantendrá mediante un archivo SQL que contendrá las instrucciones de creación de la base de datos y sus tablas.
+
+Cuando se realicen modificaciones en la estructura, se actualizará el archivo `.sql` y se subirá la nueva versión a GitHub. De esta manera, todos los integrantes podrán disponer de la misma versión de la base de datos.
+
+Antes de utilizar los cambios, se comprobará que el script se ejecuta correctamente en MariaDB y que las tablas y relaciones funcionan como se espera.
