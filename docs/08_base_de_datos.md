@@ -60,15 +60,15 @@ La aplicación se dividirá en dos zonas diferenciadas:
 
 - Presentación de la plataforma y del establecimiento.
 - Consulta de habitaciones ficticias y sus características.
-- Consulta de disponibilidad calculada a partir de los datos de prueba.
-- Formulario para enviar solicitudes de reserva.
+- Consulta de disponibilidad calculada a partir de los datos de prueba para una o varias habitaciones.
+- Formulario para enviar solicitudes de reserva seleccionando una o varias habitaciones para las mismas fechas.
 - Introducción de datos de contacto y fechas solicitadas.
 - Confirmación de recepción de la solicitud, que quedará inicialmente pendiente.
 
 ### Zona de administración
 
 - Inicio de sesión mediante cuentas propias de la aplicación.
-- Consulta de solicitudes recibidas.
+- Consulta de solicitudes recibidas y de las habitaciones incluidas en cada una.
 - Modificación del estado de las solicitudes.
 - Alta, modificación y desactivación de habitaciones.
 - Consulta y modificación de los datos de clientes ficticios.
@@ -139,7 +139,7 @@ Se realizará una prueba de restauración para comprobar que las copias generada
 
 ## 1.9. Módulo de acceso externo a la aplicación
 
-Como complemento a la infraestructura interna, se contempla la posibilidad de publicar temporalmente la zona pública de la aplicación mediante **Cloudflare Quick Tunnel**.
+Para la demostración externa se publicará temporalmente la zona pública de la aplicación mediante **Cloudflare Quick Tunnel**.
 
 Este componente permitirá que el equipo `W10-CLIENTE` pueda acceder a la web desde una red externa utilizando una dirección HTTPS temporal.
 
@@ -168,7 +168,7 @@ Representa a cualquier persona que accede a la página web pública del hotel. N
 - Consultar información del hotel.
 - Consultar las habitaciones disponibles.
 - Consultar la disponibilidad de las habitaciones.
-- Enviar una solicitud de reserva mediante el formulario web.
+- Enviar una solicitud de reserva mediante el formulario web, seleccionando una o varias habitaciones para las mismas fechas.
 
 ### Personal de recepción
 
@@ -215,7 +215,7 @@ Es el responsable del mantenimiento y la administración de la infraestructura i
 
 El funcionamiento del sistema se divide principalmente en dos entornos: la **aplicación web** y la **infraestructura informática interna**.
 
-Por un lado, los clientes podrán acceder a la zona pública de la aplicación para consultar información del hotel, visualizar las habitaciones y comprobar su disponibilidad. También podrán enviar solicitudes de reserva mediante un formulario web. Estas solicitudes quedarán almacenadas en la base de datos MariaDB con estado pendiente hasta que sean revisadas por el personal autorizado.
+Por un lado, los clientes podrán acceder a la zona pública de la aplicación para consultar información del hotel, visualizar las habitaciones y comprobar su disponibilidad. También podrán enviar solicitudes que incluyan una o varias habitaciones para las mismas fechas. La solicitud general se almacenará en `reservas` y cada habitación seleccionada se registrará en `detalle_reservas`. Las solicitudes quedarán inicialmente con estado `pendiente` hasta que sean revisadas por el personal autorizado.
 
 Por otro lado, el personal de recepción y dirección accederá a las funcionalidades internas que tenga autorizadas mediante la zona de administración de la aplicación y los recursos compartidos de la infraestructura.
 
@@ -233,7 +233,7 @@ Las funcionalidades representadas en el diagrama se agrupan según el tipo de us
 
 | Perfil | Funcionalidades principales |
 |---|---|
-| **Cliente** | Consultar información del hotel, visualizar habitaciones, comprobar disponibilidad y enviar solicitudes de reserva. |
+| **Cliente** | Consultar información del hotel, visualizar habitaciones, comprobar disponibilidad y enviar solicitudes que pueden incluir varias habitaciones para las mismas fechas. |
 | **Recepción** | Consultar y gestionar solicitudes, actualizar estados y mantener los datos de clientes y habitaciones. |
 | **Dirección** | Consultar información del sistema y solicitudes de reserva, además de acceder a la documentación compartida autorizada. |
 | **Administrador del sistema** | Mantener la infraestructura, gestionar usuarios y permisos, configurar servicios, aplicar medidas de seguridad y realizar copias de respaldo. |
@@ -431,4 +431,3 @@ El script SQL incluye las siguientes comprobaciones para mantener la coherencia 
 Cuando se elimina una reserva, también se eliminan sus filas de `detalle_reservas`. En cambio, no se permite eliminar un cliente que tenga reservas relacionadas ni una habitación que aparezca en un detalle. Si se elimina un usuario que figura como responsable de una reserva, la reserva se conserva y el campo `id_usuario_gestion` queda vacío.
 
 Hay dos comprobaciones que debe realizar la aplicación PHP: asegurarse de que cada reserva se cree con al menos una habitación y comprobar que las habitaciones seleccionadas estén disponibles para las fechas solicitadas. El script SQL no impide por sí solo que se creen reservas de distintas solicitudes para la misma habitación en fechas que se solapen.
-
