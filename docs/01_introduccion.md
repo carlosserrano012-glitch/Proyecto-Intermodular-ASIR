@@ -47,7 +47,7 @@ Diseñar e implementar, en un entorno virtualizado de laboratorio, una infraestr
 6. Configurar un tercer equipo Windows 10 como cliente externo, sin pertenencia al dominio, para probar el acceso público a la web.
 7. Configurar IIS como servidor web.
 8. Instalar PHP para ejecutar la aplicación web y MariaDB como sistema gestor de bases de datos.
-9. Desarrollar o configurar una web que permita consultar información de habitaciones y enviar solicitudes de reserva.
+9. Desarrollar o configurar una web que permita consultar información de habitaciones y enviar solicitudes de reserva, pudiendo incluir una o varias habitaciones para las mismas fechas.
 10. Crear una zona de administración protegida para consultar y actualizar clientes, habitaciones y solicitudes, accesible únicamente desde la red interna.
 11. Configurar un recurso compartido de archivos con permisos asignados mediante grupos.
 12. Aplicar medidas de seguridad mediante directivas de grupo, permisos, firewall, protección antimalware y contraseñas seguras.
@@ -76,3 +76,4 @@ Los principales interesados del proyecto son las personas que participan en la g
 - [Localización y contacto](https://www.hotelperales.es/localizacion-y-contacto-hotel-perales-talavera).
 
 La información pública de dirección, teléfono y procedimiento de reserva se ha consultado el 7 de diciembre de 2026. Las observaciones sobre los registros manuales y el libro de cuentas proceden de la información inicial facilitada para el proyecto, no de la web pública.
+
