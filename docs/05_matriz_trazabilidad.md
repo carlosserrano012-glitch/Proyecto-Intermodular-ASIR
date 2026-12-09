@@ -7,10 +7,10 @@ La matriz de trazabilidad permite relacionar los requisitos definidos para el pr
 | RF01 | Registrar clientes de prueba | Funcional | ✓ | - | ✓ | - | ✓ |
 | RF02 | Consultar y modificar clientes | Funcional | ✓ | - | ✓ | - | ✓ |
 | RF03 | Registrar y modificar habitaciones | Funcional | ✓ | - | ✓ | - | - |
-| RF04 | Consultar disponibilidad | Funcional | ✓ | - | ✓ | ✓ | - |
-| RF05 | Enviar solicitudes de reserva desde la web pública | Funcional | ✓ | - | ✓ | ✓ | ✓ |
+| RF04 | Consultar disponibilidad de una o varias habitaciones | Funcional | ✓ | - | ✓ | ✓ | - |
+| RF05 | Enviar solicitudes de reserva con una o varias habitaciones | Funcional | ✓ | - | ✓ | ✓ | ✓ |
 | RF06 | Consultar, modificar y cancelar solicitudes | Funcional | ✓ | - | ✓ | ✓ | ✓ |
-| RF07 | Almacenar información en MariaDB | Funcional | ✓ | ✓ | ✓ | - | ✓ |
+| RF07 | Almacenar clientes, habitaciones, reservas, detalles y usuarios web en MariaDB | Funcional | ✓ | ✓ | ✓ | - | ✓ |
 | RF08 | Disponer de plataforma web accesible desde navegador | Funcional | - | ✓ | ✓ | ✓ | ✓ |
 | RF09 | Disponer de zona de administración interna protegida | Funcional | ✓ | ✓ | ✓ | ✓ | ✓ |
 | RF10 | Realizar copias de seguridad y restauración | Funcional | ✓ | ✓ | - | - | ✓ |
@@ -19,6 +19,7 @@ La matriz de trazabilidad permite relacionar los requisitos definidos para el pr
 | RF13 | Acceder a carpeta compartida con permisos por grupos | Funcional | - | ✓ | - | ✓ | ✓ |
 | RF14 | Consultar registros de acceso y eventos | Funcional | - | ✓ | - | - | ✓ |
 | RF15 | Acceder a la web pública desde el equipo externo | Funcional | - | - | ✓ | ✓ | ✓ |
+| RF16 | Incluir varias habitaciones en una misma solicitud | Funcional | ✓ | - | ✓ | - | - |
 | RNF01 | Utilizar cuatro máquinas virtuales Windows | No funcional | - | ✓ | - | ✓ | - |
 | RNF02 | Instalar los servicios directamente en Windows Server | No funcional | - | ✓ | ✓ | ✓ | ✓ |
 | RNF03 | Acceder a la plataforma desde un navegador | No funcional | - | - | ✓ | ✓ | ✓ |
