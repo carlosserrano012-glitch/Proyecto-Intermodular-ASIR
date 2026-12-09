@@ -291,6 +291,10 @@ De forma resumida, las claves principales y las relaciones son:
 - `reservas`: clave primaria `id_reserva`; `id_cliente` es clave foránea hacia `clientes` e `id_usuario_gestion` es una clave foránea opcional hacia `usuarios_web`.
 - `detalle_reservas`: clave primaria `id_detalle`; `id_reserva` es clave foránea hacia `reservas` e `id_habitacion` es clave foránea hacia `habitaciones`.
 
+
+El siguiente código SQL permite crear la base de datos `hotel_perales` y sus cinco tablas. Se incluyen las claves primarias, claves foráneas y restricciones necesarias para mantener la coherencia de los datos.
+
+```sql
 -- Base de datos del proyecto de reservas del Hotel Perales.
 CREATE DATABASE IF NOT EXISTS hotel_perales
     CHARACTER SET utf8mb4
@@ -347,7 +351,7 @@ CREATE TABLE usuarios_web (
 
 
 -- 4. Solicitud general de un cliente, con fechas y estado.
--- Una reserva puede incluir varias habitaciones y tener un usuario responsable de su gestión.
+-- Una reserva puede incluir varias habitaciones.
 CREATE TABLE reservas (
     id_reserva INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     id_cliente INT UNSIGNED NOT NULL,
@@ -410,6 +414,8 @@ CREATE TABLE detalle_reservas (
 ) ENGINE=InnoDB
   DEFAULT CHARSET=utf8mb4
   COLLATE=utf8mb4_unicode_ci;
+```
+
 
 ## 3.4. Restricciones y reglas principales
 
