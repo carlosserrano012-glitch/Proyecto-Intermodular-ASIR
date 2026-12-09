@@ -277,7 +277,7 @@ El modelo entidad-relación representa las cinco tablas y las relaciones entre e
 - **DETALLE_RESERVAS – APARECE EN – HABITACIONES:** cada detalle corresponde a una única habitación `(1,1)`. Una habitación puede no aparecer en ninguna reserva o aparecer en varias a lo largo del tiempo `(0,N)`.
 - **USUARIOS_WEB – GESTIONA – RESERVAS:** un usuario puede gestionar cero o muchas reservas `(0,N)`. Una reserva puede no tener un usuario responsable o tener uno `(0,1)`.
 
-**Dónde colocar el diagrama:** guarda la imagen del modelo entidad-relación en `assets/img/` y colócala justo debajo de este apartado. Puedes utilizar el nombre `ModeloEntidadRelacion_HotelPerales.png`.
+![Modelo ER](https://raw.githubusercontent.com/carlosserrano012-glitch/Proyecto-Intermodular-ASIR/main/assets/img/Diagrama_ER_de_Reservas_Hoteleras.png)
 
 ## 3.3. Modelo relacional
 
@@ -291,7 +291,125 @@ De forma resumida, las claves principales y las relaciones son:
 - `reservas`: clave primaria `id_reserva`; `id_cliente` es clave foránea hacia `clientes` e `id_usuario_gestion` es una clave foránea opcional hacia `usuarios_web`.
 - `detalle_reservas`: clave primaria `id_detalle`; `id_reserva` es clave foránea hacia `reservas` e `id_habitacion` es clave foránea hacia `habitaciones`.
 
-**Dónde colocar el modelo relacional:** conserva el código SQL en un archivo independiente dentro de `database/`, por ejemplo `database/modelo_relacional_Hotel_Perales_revisado.sql`. No es necesario copiar todo el código SQL dentro de este Markdown.
+-- Base de datos del proyecto de reservas del Hotel Perales.
+CREATE DATABASE IF NOT EXISTS hotel_perales
+    CHARACTER SET utf8mb4
+    COLLATE utf8mb4_unicode_ci;
+
+USE hotel_perales;
+
+
+-- 1. Clientes que envían solicitudes de reserva.
+CREATE TABLE clientes (
+    id_cliente INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(80) NOT NULL,
+    apellidos VARCHAR(120) NOT NULL,
+    email VARCHAR(254) NOT NULL,
+    telefono VARCHAR(20) NULL,
+    fecha_alta DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB
+  DEFAULT CHARSET=utf8mb4
+  COLLATE=utf8mb4_unicode_ci;
+
+
+-- 2. Habitaciones del hotel y su estado de uso.
+CREATE TABLE habitaciones (
+    id_habitacion INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    codigo VARCHAR(10) NOT NULL UNIQUE,
+    tipo VARCHAR(40) NOT NULL,
+    capacidad TINYINT UNSIGNED NOT NULL,
+    estado ENUM('activa', 'mantenimiento', 'inactiva')
+        NOT NULL DEFAULT 'activa',
+    descripcion VARCHAR(255) NULL,
+
+    CONSTRAINT chk_habitaciones_capacidad
+        CHECK (capacidad > 0)
+) ENGINE=InnoDB
+  DEFAULT CHARSET=utf8mb4
+  COLLATE=utf8mb4_unicode_ci;
+
+
+-- 3. Cuentas de acceso a la aplicación para recepción y dirección.
+-- Son independientes de las cuentas de Windows gestionadas con Active Directory.
+CREATE TABLE usuarios_web (
+    id_usuario INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    nombre_usuario VARCHAR(50) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    rol ENUM('recepcion', 'direccion') NOT NULL,
+    activo TINYINT(1) NOT NULL DEFAULT 1,
+    fecha_creacion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT chk_usuarios_web_activo
+        CHECK (activo IN (0, 1))
+) ENGINE=InnoDB
+  DEFAULT CHARSET=utf8mb4
+  COLLATE=utf8mb4_unicode_ci;
+
+
+-- 4. Solicitud general de un cliente, con fechas y estado.
+-- Una reserva puede incluir varias habitaciones y tener un usuario responsable de su gestión.
+CREATE TABLE reservas (
+    id_reserva INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    id_cliente INT UNSIGNED NOT NULL,
+    id_usuario_gestion INT UNSIGNED NULL,
+    fecha_entrada DATE NOT NULL,
+    fecha_salida DATE NOT NULL,
+    fecha_solicitud DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    fecha_gestion DATETIME NULL,
+    estado ENUM('pendiente', 'confirmada', 'rechazada', 'cancelada')
+        NOT NULL DEFAULT 'pendiente',
+
+    INDEX idx_reservas_estado_fechas
+        (estado, fecha_entrada, fecha_salida),
+
+    CONSTRAINT chk_reservas_fechas
+        CHECK (fecha_salida > fecha_entrada),
+
+    CONSTRAINT fk_reservas_cliente
+        FOREIGN KEY (id_cliente)
+        REFERENCES clientes(id_cliente)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT,
+
+    CONSTRAINT fk_reservas_usuario_gestion
+        FOREIGN KEY (id_usuario_gestion)
+        REFERENCES usuarios_web(id_usuario)
+        ON UPDATE CASCADE
+        ON DELETE SET NULL
+) ENGINE=InnoDB
+  DEFAULT CHARSET=utf8mb4
+  COLLATE=utf8mb4_unicode_ci;
+
+
+-- 5. Habitaciones incluidas en cada reserva: una fila por habitación.
+-- Una reserva debe crearse con al menos un detalle desde la aplicación PHP.
+CREATE TABLE detalle_reservas (
+    id_detalle INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    id_reserva INT UNSIGNED NOT NULL,
+    id_habitacion INT UNSIGNED NOT NULL,
+
+    -- Impide repetir una habitación dentro de la misma reserva.
+    CONSTRAINT uq_detalle_reserva_habitacion
+        UNIQUE (id_reserva, id_habitacion),
+
+    -- Facilita localizar las reservas en las que aparece una habitación.
+    INDEX idx_detalle_habitacion_reserva
+        (id_habitacion, id_reserva),
+
+    CONSTRAINT fk_detalle_reserva
+        FOREIGN KEY (id_reserva)
+        REFERENCES reservas(id_reserva)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+
+    CONSTRAINT fk_detalle_habitacion
+        FOREIGN KEY (id_habitacion)
+        REFERENCES habitaciones(id_habitacion)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+) ENGINE=InnoDB
+  DEFAULT CHARSET=utf8mb4
+  COLLATE=utf8mb4_unicode_ci;
 
 ## 3.4. Restricciones y reglas principales
 
