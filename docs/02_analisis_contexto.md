@@ -14,7 +14,7 @@ No se afirma que el establecimiento carezca de conexión a Internet, página web
 
 A partir de la información pública consultada y de las observaciones iniciales del proyecto, se identifican las siguientes necesidades:
 
-- Disponer de una aplicación web que permita enviar solicitudes de reserva sin depender exclusivamente del teléfono o del correo electrónico.
+- Disponer de una aplicación web que permita enviar solicitudes de reserva sin depender exclusivamente del teléfono o del correo electrónico, pudiendo incluir una o varias habitaciones para las mismas fechas.
 - Centralizar la información de clientes, habitaciones y solicitudes en una base de datos.
 - Permitir que recepción consulte, revise y actualice las solicitudes desde una zona de administración.
 - Mantener un registro organizado del estado de cada solicitud: pendiente, confirmada, rechazada o cancelada.
@@ -46,10 +46,10 @@ En el servidor se instalarán los siguientes servicios y componentes:
 - **DHCP:** asignación automática de direcciones IP en `HOTEL-LAN`, únicamente si esa red no dispone ya de otro servidor DHCP.
 - **IIS:** publicación de los sitios web público e interno de administración.
 - **PHP:** ejecución de la aplicación web mediante FastCGI de IIS.
-- **MariaDB:** almacenamiento de clientes, habitaciones y solicitudes de reserva.
+- **MariaDB:** almacenamiento de clientes, habitaciones, solicitudes de reserva y las habitaciones incluidas en cada solicitud.
 - **Servicios de archivos e impresión (SMB):** carpeta compartida para documentación administrativa de prueba, con permisos por grupos.
 - **Windows Server Backup y tareas programadas:** copias de los archivos y volcados de la base de datos.
-- **Cloudflare Tunnel (`cloudflared`, opcional para la demostración externa):** publicación temporal y exclusiva de la web pública mediante una conexión saliente desde el servidor.
+- **Cloudflare Tunnel (`cloudflared`):** publicación temporal y exclusiva de la web pública durante la demostración externa, mediante una conexión saliente desde el servidor.
 
 La virtualización se realizará mediante el hipervisor disponible en el equipo. Docker no forma parte de la arquitectura elegida: los servicios se instalarán directamente en Windows Server 2022 para mantener una configuración coherente con los contenidos y recursos del proyecto.
 
@@ -66,6 +66,7 @@ La autenticación de Windows mediante Active Directory se utilizará para los tr
 
 ## 2.5. Oportunidad y límites del análisis
 
-La mejora principal no consiste en sustituir la web informativa actual, sino en diseñar una aplicación de prueba que añada una vía estructurada para enviar y gestionar solicitudes de reserva. La solicitud no se considerará una reserva confirmada automáticamente: el personal deberá revisarla y actualizar su estado.
+La mejora principal no consiste en sustituir la web informativa actual, sino en diseñar una aplicación de prueba que añada una vía estructurada para enviar y gestionar solicitudes de reserva. Una solicitud podrá incluir una o varias habitaciones para las mismas fechas. No se considerará una reserva confirmada automáticamente: el personal deberá revisarla y actualizar su estado.
 
 La información pública del hotel no permite conocer todos sus procedimientos internos, el número de trabajadores, el inventario real de habitaciones ni el software que pudiera utilizar de forma privada. Por ello, esos datos no se inventarán. Para las pruebas se crearán habitaciones, usuarios y reservas ficticios.
+
