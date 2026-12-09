@@ -13,11 +13,11 @@ La implementación se realizará de forma progresiva. Cada fase deberá probarse
 | 5. Clientes internos | Configurar DNS, unir `W10-RECEPCION` y `W10-DIRECCION` al dominio y probar el inicio de sesión | Capturas de pertenencia al dominio y sesiones con usuarios de prueba |
 | 6. Cliente externo | Configurar `W10-CLIENTE` en NAT independiente, comprobar Internet y confirmar que no pertenece al dominio ni accede a `HOTEL-LAN` | Capturas de IP, salida a Internet y pruebas de acceso denegado a recursos internos |
 | 7. Servicios web y BD | Instalar IIS, PHP y MariaDB; crear la base de datos y comprobar la conexión | Capturas de IIS, páginas de prueba y tablas de MariaDB |
-| 8. Aplicación | Crear el sitio público y la zona administrativa separada y conectarlos con la base de datos | Pruebas de formulario, alta, consulta y cambio de estado |
+| 8. Aplicación | Crear el sitio público y la zona administrativa separada y conectarlos con la base de datos; implementar solicitudes con una o varias habitaciones | Pruebas de formulario, alta, consulta, habitaciones asociadas y cambio de estado |
 | 9. Recursos compartidos | Crear la carpeta SMB y aplicar permisos por grupos para recepción y dirección | Pruebas de acceso permitido y denegado desde ambos equipos internos |
 | 10. Seguridad | Configurar firewall, Defender, GPO y HTTPS de laboratorio si procede; limitar el sitio administrativo a `HOTEL-LAN` | Capturas de reglas, directivas y comprobaciones de acceso |
 | 11. Copias | Programar el volcado de MariaDB y las copias de archivos | Registro de ejecución y archivos de respaldo generados |
-| 12. Túnel externo | Ejecutar `cloudflared` en `SRV-HOTEL` y apuntarlo solo al sitio público de IIS | Captura de la URL temporal y prueba desde `W10-CLIENTE` |
+| 12. Túnel externo | Ejecutar `cloudflared` en `SRV-HOTEL` y apuntarlo solo al sitio público de IIS para la demostración | Captura de la URL temporal y prueba desde `W10-CLIENTE` |
 | 13. Verificación | Ejecutar pruebas funcionales, de red, permisos y restauración | Tabla de resultados y evidencias de las pruebas |
 | 14. Cierre | Actualizar documentación, registrar incidencias y preparar la defensa | Documentación final y repositorio actualizado |
 
@@ -33,15 +33,15 @@ La implementación se realizará de forma progresiva. Cada fase deberá probarse
 | PT06 | Comprobar una directiva de grupo en ambos equipos internos | La configuración aplicada aparece en recepción y dirección, por ejemplo mediante `gpresult` |
 | PT07 | Comprobar la red del cliente externo | `W10-CLIENTE` obtiene IP por NAT y tiene salida a Internet |
 | PT08 | Comprobar que el cliente externo no pertenece al dominio ni alcanza `HOTEL-LAN` | El equipo no está unido a `hotelperales.test` y no puede acceder a DNS interno, SMB ni administración interna |
-| PT09 (opcional) | Abrir la URL temporal del túnel desde `W10-CLIENTE` | Se muestra la web pública de prueba desde otra red |
-| PT10 (opcional) | Intentar abrir la zona administrativa desde `W10-CLIENTE` | El acceso se bloquea o no se resuelve, al estar limitada a `HOTEL-LAN` |
+| PT09 | Abrir la URL temporal del túnel desde `W10-CLIENTE` | Se muestra la web pública de prueba desde otra red |
+| PT10 | Intentar abrir la zona administrativa desde `W10-CLIENTE` | El acceso se bloquea o no se resuelve, al estar limitada a `HOTEL-LAN` |
 
 ## 7.3. Pruebas de aplicación y base de datos
 
 | ID | Prueba | Resultado esperado |
 |---|---|---|
 | PA01 | Abrir la web pública desde el navegador de un equipo interno | Se muestra la página web alojada en IIS |
-| PA02 | Abrir la web pública desde `W10-CLIENTE` mediante el túnel, si está activado | Se muestra la página pública mediante HTTPS |
+| PA02 | Abrir la web pública desde `W10-CLIENTE` mediante el túnel temporal | Se muestra la página pública mediante HTTPS |
 | PA03 | Consultar habitaciones de ejemplo | Se muestran los registros almacenados en MariaDB |
 | PA04 | Enviar una solicitud con datos ficticios desde la web pública | Se guarda una solicitud con estado pendiente |
 | PA05 | Acceder a la zona administrativa sin iniciar sesión | El acceso se rechaza o redirige al inicio de sesión |
@@ -49,6 +49,10 @@ La implementación se realizará de forma progresiva. Cada fase deberá probarse
 | PA07 | Cambiar el estado de una solicitud desde recepción | El cambio queda guardado en la base de datos |
 | PA08 | Introducir datos no válidos en el formulario | La aplicación valida los campos y no almacena datos incorrectos |
 | PA09 | Comprobar los permisos de la cuenta de MariaDB de la web | La cuenta puede operar sobre la base de datos de la aplicación, pero no administrar el servidor MariaDB |
+| PA10 | Enviar una solicitud que incluya dos habitaciones para las mismas fechas | Se crea una fila en `reservas` y dos filas en `detalle_reservas`, vinculadas a la misma solicitud |
+| PA11 | Intentar incluir dos veces la misma habitación en una solicitud | La base de datos impide duplicar la combinación de reserva y habitación |
+| PA12 | Enviar el formulario sin seleccionar ninguna habitación | La aplicación no guarda la solicitud y solicita seleccionar al menos una habitación |
+| PA13 | Comprobar la disponibilidad de todas las habitaciones seleccionadas antes de confirmar | La solicitud no se confirma si alguna de las habitaciones tiene una reserva confirmada que se solapa con las fechas solicitadas |
 
 ## 7.4. Pruebas de permisos y seguridad
 
@@ -85,6 +89,10 @@ Durante las pruebas se mantendrá una tabla de seguimiento como la siguiente:
 | PT05 | Pendiente | Pendiente | - | - |
 | PT08 | Pendiente | Pendiente | - | - |
 | PA02 | Pendiente | Pendiente | - | - |
+| PA10 | Pendiente | Pendiente | - | - |
+| PA11 | Pendiente | Pendiente | - | - |
+| PA12 | Pendiente | Pendiente | - | - |
+| PA13 | Pendiente | Pendiente | - | - |
 | PS08 | Pendiente | Pendiente | - | - |
 | PC03 | Pendiente | Pendiente | - | - |
 
