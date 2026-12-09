@@ -30,7 +30,7 @@ Windows 10 terminó su soporte general el 14 de octubre de 2025. Su uso en este 
 
 ## 6.3. Red y direccionamiento
 
-Se proponen dos segmentos de red diferenciados. Los nombres concretos de las redes virtuales podrán variar según se utilice VirtualBox, VMware o Hyper-V.
+Se proponen dos segmentos de red diferenciados. Los nombres concretos de las redes virtuales podrán variar según se utilice VirtualBox, VMware o Hyper-V. Los equipos de recepción y dirección utilizarán `HOTEL-LAN` para acceder al dominio y a los servicios internos; no se contempla compartir con ellos la conexión a Internet del servidor mediante RRAS/NAT, ya que no es necesaria para las funciones incluidas en el proyecto.
 
 ### Red interna HOTEL-LAN
 
@@ -111,10 +111,11 @@ Se comprobará la aplicación de las directivas desde `W10-RECEPCION` y `W10-DIR
 | DHCP Server (opcional) | Asignar IP a los dos equipos internos | Permite demostrar configuración de ámbitos y concesiones, si no hay otro DHCP en HOTEL-LAN |
 | IIS | Servir los sitios web público e interno | Es un rol integrado en Windows Server y sencillo de administrar |
 | PHP mediante FastCGI | Ejecutar la aplicación web en PHP | Permite construir formularios y operaciones con la base de datos |
-| MariaDB | Guardar clientes, habitaciones y solicitudes | Proporciona persistencia relacional y permite practicar SQL |
+| MariaDB | Guardar clientes, habitaciones, reservas y detalles de las habitaciones incluidas | Proporciona persistencia relacional y permite practicar SQL |
+| phpMyAdmin | Administrar MariaDB mediante una interfaz gráfica | Facilita la consulta y administración de las tablas durante el laboratorio; su acceso se limitará al entorno interno |
 | SMB / uso compartido de archivos | Compartir documentos internos de ejemplo | Permite aplicar permisos de recurso compartido y NTFS por grupos |
 | Windows Server Backup y Programador de tareas | Respaldar archivos y automatizar volcados de base de datos | Permite demostrar copias programadas y restauración |
-| Cloudflare `cloudflared` (opcional) | Crear un túnel HTTPS temporal hacia el sitio público | Permite probar el acceso desde una red externa sin abrir puertos entrantes en el router |
+| Cloudflare `cloudflared` | Crear un túnel HTTPS temporal hacia el sitio público durante la demostración | Permite probar el acceso desde una red externa sin abrir puertos entrantes en el router |
 
 No se instalará un servicio FTP sin cifrar: para este proyecto no es necesario y añadiría una superficie de ataque que no aporta una funcionalidad esencial.
 
@@ -126,14 +127,15 @@ IIS alojará una aplicación web desarrollada en PHP. Se separarán el sitio pú
 
 - Presentación del hotel y de la finalidad de la plataforma.
 - Consulta de habitaciones ficticias y sus características.
-- Formulario para enviar una solicitud con fechas y datos de contacto de prueba.
+- Consulta de disponibilidad de una o varias habitaciones para las mismas fechas.
+- Formulario para enviar una solicitud con datos de contacto, fechas y selección de una o varias habitaciones.
 - Mensaje de recepción de la solicitud y estado inicial pendiente.
 - Acceso mediante la URL temporal HTTPS durante las demostraciones externas.
 
 ### Zona de administración
 
 - Inicio de sesión propio de la aplicación.
-- Consulta de solicitudes recibidas.
+- Consulta de solicitudes recibidas y de las habitaciones incluidas en cada una.
 - Alta, modificación y desactivación de habitaciones de ejemplo.
 - Actualización del estado de las solicitudes.
 - Consulta y modificación de registros de clientes ficticios.
@@ -145,25 +147,28 @@ La zona de administración tendrá autenticación propia en la aplicación. En e
 
 Como ejemplo de configuración, se pueden utilizar:
 
-- Sitio público: vinculado a `localhost:8081` (o a una dirección local equivalente), que será el único destino de `cloudflared`.
+- Sitio público: vinculado al puerto `80`; será el único destino de `cloudflared` (`http://localhost:80`).
 - Sitio administrativo: vinculado a `192.168.50.10:8080`, limitado por firewall a la subred `192.168.50.0/24`.
 
-Los puertos son valores de ejemplo y podrán adaptarse a la configuración final de IIS. Se comprobará desde `W10-CLIENTE` que la zona pública se abre, pero que la dirección interna/administrativa no es accesible.
+Se utilizarán estos puertos en la documentación y en las pruebas: `80` para la web pública y `8080` para la administración. Desde `W10-CLIENTE` se comprobará que la zona pública se abre mediante la URL temporal, pero que la zona administrativa no es accesible.
 
 ### Base de datos
 
-Se utilizará MariaDB con una base de datos denominada `hotel_perales`. Como mínimo, se plantean las siguientes tablas:
+Se utilizará MariaDB con una base de datos denominada `hotel_perales`, formada por cinco tablas:
 
 | Tabla | Contenido principal |
 |---|---|
-| `clientes` | Identificador, nombre, correo y teléfono ficticios |
-| `habitaciones` | Identificador, número o código, tipo, capacidad y estado |
-| `reservas` | Cliente, habitación solicitada, fechas, fecha de solicitud y estado |
-| `usuarios_web` | Cuentas necesarias para acceder a la zona de administración |
+| `clientes` | Datos de contacto de las personas que envían solicitudes |
+| `habitaciones` | Código, tipo, capacidad, estado y descripción de cada habitación |
+| `reservas` | Datos generales de la solicitud: cliente, fechas, estado y usuario responsable de la gestión, si existe |
+| `detalle_reservas` | Habitaciones incluidas en cada solicitud; cada fila representa una habitación |
+| `usuarios_web` | Cuentas de recepción y dirección para acceder a la zona de administración |
 
-La aplicación se conectará con una cuenta específica de MariaDB que solo tendrá los permisos necesarios sobre `hotel_perales`. No utilizará la cuenta administrativa de MariaDB. Las contraseñas de la aplicación se almacenarán mediante funciones de hash seguras, y las consultas SQL se realizarán con consultas preparadas.
+La separación entre `reservas` y `detalle_reservas` permite que una solicitud incluya una o varias habitaciones. Las fechas se guardan en la reserva general y, por tanto, son las mismas para todas las habitaciones de esa solicitud.
 
-Las solicitudes web no se considerarán reservas confirmadas automáticamente. La confirmación dependerá de la revisión del personal de recepción en el entorno de demostración.
+La aplicación se conectará con una cuenta específica de MariaDB que solo tendrá los permisos necesarios sobre `hotel_perales`. No utilizará la cuenta administrativa de MariaDB. Las contraseñas de la aplicación se almacenarán mediante funciones de hash seguras, y las consultas SQL se realizarán con consultas preparadas. phpMyAdmin se utilizará como herramienta gráfica de administración, con acceso limitado a `HOTEL-LAN`; no formará parte del sitio público ni será un destino del túnel.
+
+Las solicitudes web no se considerarán reservas confirmadas automáticamente. Se guardarán inicialmente como `pendiente` y la confirmación, el rechazo o la cancelación dependerán de la gestión del personal de recepción en el entorno de demostración. Antes de confirmar una solicitud, la aplicación comprobará la disponibilidad de cada habitación incluida.
 
 ## 6.7. Recursos compartidos
 
@@ -180,7 +185,7 @@ Las medidas previstas son:
 3. Utilizar contraseñas robustas y cuentas separadas para administración y trabajo diario.
 4. Conceder permisos mínimos en Active Directory, carpetas compartidas y MariaDB.
 5. Restringir los puertos de entrada a los servicios que realmente se utilicen en cada red.
-6. Proteger la zona de administración web mediante autenticación y limitarla a `HOTEL-LAN`.
+6. Proteger la zona de administración web mediante autenticación y limitarla a `HOTEL-LAN`; limitar también phpMyAdmin al entorno interno y no incluirlo entre los destinos del túnel.
 7. Validar los datos recibidos y usar consultas preparadas en la aplicación.
 8. Utilizar HTTPS para el acceso externo mediante el túnel. El acceso interno podrá utilizar HTTPS con un certificado de laboratorio confiable o HTTP dentro de la red aislada durante las primeras pruebas.
 9. Programar volcados de MariaDB y copias de los archivos relevantes.
@@ -192,9 +197,9 @@ Las medidas previstas son:
 
 Se recomienda almacenar las copias en un segundo disco virtual o destino distinto del volumen principal. Una instantánea de la máquina virtual no sustituye a una copia de seguridad independiente.
 
-## 6.9. Acceso remoto temporal opcional para demostraciones
+## 6.9. Acceso remoto temporal para demostraciones
 
-La configuración base permitirá el acceso a la web desde la red interna. Para demostrar que un cliente externo puede abrirla desde otra conexión, se podrá utilizar un **Cloudflare Quick Tunnel** apuntando únicamente al sitio público de IIS (por ejemplo, `http://localhost:8081`). Cloudflare documenta que estos túneles generan una dirección temporal `*.trycloudflare.com`, no requieren comprar un dominio ni tener una cuenta y funcionan mientras el proceso `cloudflared` permanezca iniciado ([documentación oficial de Quick Tunnels](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/)).
+La configuración base permitirá el acceso a la web desde la red interna. Para la demostración desde una red externa se utilizará un **Cloudflare Quick Tunnel** apuntando únicamente al sitio público de IIS (`http://localhost:80`). Cloudflare documenta que estos túneles generan una dirección temporal `*.trycloudflare.com`, no requieren comprar un dominio ni tener una cuenta y funcionan mientras el proceso `cloudflared` permanezca iniciado ([documentación oficial de Quick Tunnels](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/)).
 
 El proceso `cloudflared` se ejecutará en `SRV-HOTEL` y establecerá una conexión saliente con Cloudflare. `W10-CLIENTE` accederá a la URL pública mediante su navegador desde la red NAT externa. El cliente no se conecta directamente al servidor ni al dominio interno.
 
@@ -207,7 +212,9 @@ Un acceso público estable para el hotel sería un proyecto posterior. Requerir�
 - El laboratorio estará formado por cuatro máquinas virtuales: un servidor y tres equipos Windows 10.
 - `W10-RECEPCION` y `W10-DIRECCION` pertenecerán a `hotelperales.test`; `W10-CLIENTE` permanecerá fuera del dominio.
 - `SRV-HOTEL`, `W10-RECEPCION` y `W10-DIRECCION` estarán en `HOTEL-LAN`. `W10-CLIENTE` utilizará una red NAT independiente.
+- No se configurará RRAS/NAT para compartir la salida a Internet del servidor con recepción y dirección; esos equipos accederán a los servicios internos del proyecto.
 - El dominio `hotelperales.test` y el nombre `reservas.hotelperales.test` solo funcionarán en la red interna mediante el DNS del servidor.
+- IIS utilizará el puerto `80` para el sitio público y `8080` para la zona administrativa.
 - El acceso desde otra red se demostrará mediante una URL HTTPS temporal de Cloudflare Quick Tunnel, mientras el túnel esté activo.
 - El túnel publicará únicamente la web pública; no se publicarán AD DS, DNS interno, SMB, MariaDB ni la zona administrativa.
 - No se conectará la aplicación con la web ni con las bases de datos reales del Hotel Perales.
