@@ -85,16 +85,17 @@ Ambas zonas estarán separadas mediante sitios de IIS diferentes:
 
 Este módulo estará basado en **MariaDB** y será el encargado de almacenar de forma centralizada la información utilizada por la aplicación web.
 
-La base de datos se denominará `hotel_perales` y contará, como mínimo, con las siguientes tablas:
+La base de datos se denominará `hotel_perales` y contará con cinco tablas:
 
 | Tabla | Descripción |
 |---|---|
-| **Clientes** | Almacenará los datos identificativos y de contacto ficticios. |
-| **Habitaciones** | Contendrá información sobre las habitaciones de prueba, como su código, tipo, capacidad y estado. |
-| **Reservas** | Almacenará las solicitudes recibidas, las fechas solicitadas y su estado. |
-| **Usuarios_web** | Almacenará las cuentas necesarias para acceder a la zona de administración. |
+| **clientes** | Almacena los datos de contacto de las personas que realizan solicitudes. |
+| **habitaciones** | Contiene el código, tipo, capacidad y estado de las habitaciones. |
+| **reservas** | Guarda los datos generales de cada solicitud: cliente, fechas, estado y, si existe, el usuario que la ha gestionado. |
+| **detalle_reservas** | Relaciona cada reserva con las habitaciones que incluye. Cada fila representa una habitación. |
+| **usuarios_web** | Almacena las cuentas de recepción y dirección para acceder a la zona de administración. |
 
-La aplicación PHP se conectará a MariaDB mediante una cuenta específica con permisos limitados sobre la base de datos del proyecto.
+La separación entre `reservas` y `detalle_reservas` permite que una solicitud incluya una o varias habitaciones. La aplicación PHP se conectará a MariaDB mediante una cuenta específica con permisos limitados sobre la base de datos del proyecto.
 
 ## 1.6. Módulo de almacenamiento y recursos compartidos
 
@@ -252,3 +253,57 @@ Además, los permisos de acceso a las carpetas compartidas se establecerán medi
 Las funciones de administración técnica estarán reservadas al administrador del sistema, con el objetivo de mantener la seguridad y el correcto funcionamiento de la infraestructura.
 
 Por último, se utilizarán datos ficticios durante las pruebas, ya que se trata de una simulación académica que no estará conectada a los sistemas reales del Hotel Perales.
+
+# 3. Diseño de la base de datos
+
+La base de datos `hotel_perales` se ha diseñado para guardar los datos de los clientes, las habitaciones, las solicitudes de reserva y las cuentas del personal. Una misma solicitud puede incluir varias habitaciones, por lo que se utiliza una tabla de detalle para relacionarlas.
+
+## 3.1. Tablas
+
+| Tabla | Información que almacena |
+|---|---|
+| `clientes` | Identificador, nombre, apellidos, correo electrónico, teléfono y fecha de alta. |
+| `habitaciones` | Identificador, código, tipo, capacidad, estado y descripción. |
+| `usuarios_web` | Identificador, nombre de usuario, hash de la contraseña, rol, estado de la cuenta y fecha de creación. Estas cuentas son propias de la aplicación y no sustituyen a Active Directory. |
+| `reservas` | Identificador, cliente, usuario responsable de la gestión si lo hay, fechas de entrada y salida, fecha de solicitud, fecha de gestión y estado. |
+| `detalle_reservas` | Identificador del detalle, reserva a la que pertenece y habitación incluida. Cada registro representa una habitación dentro de una reserva. |
+
+## 3.2. Modelo entidad-relación
+
+El modelo entidad-relación representa las cinco tablas y las relaciones entre ellas. Sus cardinalidades son las siguientes:
+
+- **CLIENTES – REALIZA – RESERVAS:** un cliente puede realizar cero o muchas reservas `(0,N)`. Cada reserva pertenece a un único cliente `(1,1)`.
+- **RESERVAS – INCLUYE – DETALLE_RESERVAS:** una reserva debe incluir uno o varios detalles `(1,N)`. Cada detalle pertenece a una única reserva `(1,1)`.
+- **DETALLE_RESERVAS – APARECE EN – HABITACIONES:** cada detalle corresponde a una única habitación `(1,1)`. Una habitación puede no aparecer en ninguna reserva o aparecer en varias a lo largo del tiempo `(0,N)`.
+- **USUARIOS_WEB – GESTIONA – RESERVAS:** un usuario puede gestionar cero o muchas reservas `(0,N)`. Una reserva puede no tener un usuario responsable o tener uno `(0,1)`.
+
+**Dónde colocar el diagrama:** guarda la imagen del modelo entidad-relación en `assets/img/` y colócala justo debajo de este apartado. Puedes utilizar el nombre `ModeloEntidadRelacion_HotelPerales.png`.
+
+## 3.3. Modelo relacional
+
+El modelo relacional se implementa en MariaDB mediante el script SQL. En él se define la base de datos `hotel_perales`, las cinco tablas, sus campos y las restricciones que relacionan los datos.
+
+De forma resumida, las claves principales y las relaciones son:
+
+- `clientes`: clave primaria `id_cliente`.
+- `habitaciones`: clave primaria `id_habitacion`.
+- `usuarios_web`: clave primaria `id_usuario`.
+- `reservas`: clave primaria `id_reserva`; `id_cliente` es clave foránea hacia `clientes` e `id_usuario_gestion` es una clave foránea opcional hacia `usuarios_web`.
+- `detalle_reservas`: clave primaria `id_detalle`; `id_reserva` es clave foránea hacia `reservas` e `id_habitacion` es clave foránea hacia `habitaciones`.
+
+**Dónde colocar el modelo relacional:** conserva el código SQL en un archivo independiente dentro de `database/`, por ejemplo `database/modelo_relacional_Hotel_Perales_revisado.sql`. No es necesario copiar todo el código SQL dentro de este Markdown.
+
+## 3.4. Restricciones y reglas principales
+
+El script SQL incluye las siguientes comprobaciones para mantener la coherencia de los datos:
+
+- El código de cada habitación y el nombre de cada usuario web no se pueden repetir.
+- La capacidad de una habitación debe ser mayor que cero.
+- El campo `activo` de `usuarios_web` solo admite los valores `0` y `1`.
+- La fecha de salida debe ser posterior a la fecha de entrada.
+- La misma habitación no puede aparecer dos veces en una misma reserva.
+- Las claves foráneas impiden crear relaciones con clientes, habitaciones, usuarios o reservas que no existan.
+
+Cuando se elimina una reserva, también se eliminan sus filas de `detalle_reservas`. En cambio, no se permite eliminar un cliente que tenga reservas relacionadas ni una habitación que aparezca en un detalle. Si se elimina un usuario que figura como responsable de una reserva, la reserva se conserva y el campo `id_usuario_gestion` queda vacío.
+
+Hay dos comprobaciones que debe realizar la aplicación PHP: asegurarse de que cada reserva se cree con al menos una habitación y comprobar que las habitaciones seleccionadas estén disponibles para las fechas solicitadas. El script SQL no impide por sí solo que se creen reservas de distintas solicitudes para la misma habitación en fechas que se solapen.
