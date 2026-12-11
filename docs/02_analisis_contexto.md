@@ -18,37 +18,38 @@ A partir de la información pública consultada y de las observaciones iniciales
 - Centralizar la información de clientes, habitaciones y solicitudes en una base de datos.
 - Permitir que recepción consulte, revise y actualice las solicitudes desde una zona de administración.
 - Mantener un registro organizado del estado de cada solicitud: pendiente, confirmada, rechazada o cancelada.
-- Centralizar las cuentas de los trabajadores y la administración de los equipos de recepción y dirección mediante Active Directory.
-- Separar el equipo que simula el acceso de un cliente externo de los equipos pertenecientes al dominio.
+- Centralizar las cuentas de Windows mediante Active Directory y administrar en la aplicación web los perfiles `recepcion` y `direccion` mediante `usuarios_web`.
+- Utilizar un único puesto Windows 10 para las tareas del personal y probar desde él los diferentes perfiles de acceso, sin disponer de un equipo físico o virtual por departamento.
+- Mantener el puesto de trabajo en una única red interna del hotel y situar al cliente de pruebas fuera de ella, simulando a una persona que accede desde su domicilio a través de Internet.
 - Organizar el acceso a documentos compartidos mediante grupos y permisos.
 - Proteger los datos mediante medidas de seguridad y copias de respaldo.
 - Disponer de una infraestructura sencilla de mantener y adecuada a los recursos de un proyecto de 2.º de ASIR.
 
 ## 2.3. Entorno tecnológico propuesto
 
-La solución se desarrollará en un laboratorio compuesto por cuatro máquinas virtuales: un servidor y tres equipos Windows 10 con funciones diferenciadas.
+La solución se desarrollará en un laboratorio compuesto por **tres máquinas virtuales**: un servidor y dos equipos Windows 10 con funciones diferenciadas.
 
 | Máquina | Sistema operativo | Función | Pertenencia al dominio |
 |---|---|---|---|
-| `SRV-HOTEL` | Windows Server 2022 | Controlador de dominio, DNS, IIS, PHP, MariaDB, recurso compartido y copias de seguridad | Servidor del dominio `hotelperales.test` |
-| `W10-RECEPCION` | Windows 10 Pro | Puesto del personal de recepción para gestionar solicitudes y acceder a recursos internos | Sí |
-| `W10-DIRECCION` | Windows 10 Pro | Puesto de dirección/administración para consultar información y documentación autorizada | Sí |
-| `W10-CLIENTE` | Windows 10 | Equipo externo para simular a un huésped que accede a la web desde otra red | No |
+| `SRV-HOTEL` | Windows Server 2022 | Controlador de dominio, DNS, DHCP, RRAS/NAT, IIS, PHP, MariaDB, recurso compartido y copias de seguridad. Tendrá una interfaz interna y una interfaz WAN. | Controlador del dominio `hotelperales.test` |
+| `W10-TRABAJO` | Windows 10 Pro | Puesto compartido del personal. Permitirá iniciar sesión con las cuentas de Windows que correspondan y probar los perfiles de aplicación `recepcion` y `direccion` de `usuarios_web`. | Sí |
+| `W10-CLIENTE` | Windows 10 | Simulación de un usuario doméstico que accede a la web pública desde Internet. Utilizará NAT independiente del hipervisor, sin conectarse a la LAN del hotel ni recibir DHCP de `SRV-HOTEL`. | No |
 
-Los equipos `SRV-HOTEL`, `W10-RECEPCION` y `W10-DIRECCION` estarán conectados a la red interna `HOTEL-LAN`. El equipo `W10-CLIENTE` utilizará una red NAT independiente con salida a Internet y no tendrá acceso directo a la red interna.
+`SRV-HOTEL` y `W10-TRABAJO` se conectarán a la única red interna `HOTEL-LAN` (`192.168.50.0/24`). El servidor dispondrá además de una interfaz WAN conectada a NAT del hipervisor. `W10-CLIENTE` no estará conectado a `HOTEL-LAN`: utilizará una conexión NAT independiente del hipervisor para simular la conexión de un usuario desde su casa. En una situación real, ese usuario emplearía el router y la conexión a Internet de su domicilio.
 
-Para que el servidor pueda ofrecer la demostración pública, deberá disponer de conectividad saliente a Internet para ejecutar `cloudflared` y mantener un túnel HTTPS temporal. El túnel publicará únicamente el sitio web público de IIS. El cliente externo abrirá la URL temporal desde su navegador; no se unirá al dominio ni accederá a los recursos internos.
+Para ofrecer la demostración pública, `SRV-HOTEL` utilizará su interfaz WAN para mantener el túnel HTTPS temporal de `cloudflared`. El proceso `cloudflared` iniciará una conexión saliente hacia Cloudflare y publicará únicamente el sitio público de IIS. `W10-CLIENTE` accederá a Internet por su propia conexión NAT independiente (o, en el caso real, por el router de su domicilio) y abrirá la URL HTTPS temporal. No recibirá ninguna dirección de `SRV-HOTEL`, no utilizará su puerta de enlace y no tendrá conexión directa con `HOTEL-LAN`.
 
 En el servidor se instalarán los siguientes servicios y componentes:
 
 - **Active Directory Domain Services (AD DS):** administración centralizada de usuarios, grupos y equipos internos.
 - **DNS:** resolución de nombres del dominio y de la web interna.
-- **DHCP:** asignación automática de direcciones IP en `HOTEL-LAN`, únicamente si esa red no dispone ya de otro servidor DHCP.
+- **DHCP:** asignación automática de dirección IP, puerta de enlace y DNS al puesto `W10-TRABAJO` dentro de `HOTEL-LAN`. El cliente externo obtendrá su configuración de red de su router doméstico o del NAT independiente del hipervisor, nunca de `SRV-HOTEL`.
 - **IIS:** publicación de los sitios web público e interno de administración.
 - **PHP:** ejecución de la aplicación web mediante FastCGI de IIS.
-- **MariaDB:** almacenamiento de clientes, habitaciones, solicitudes de reserva y las habitaciones incluidas en cada solicitud.
+- **MariaDB:** almacenamiento de clientes, habitaciones, solicitudes de reserva, habitaciones incluidas en cada solicitud y cuentas `usuarios_web` del personal.
 - **Servicios de archivos e impresión (SMB):** carpeta compartida para documentación administrativa de prueba, con permisos por grupos.
 - **Windows Server Backup y tareas programadas:** copias de los archivos y volcados de la base de datos.
+- **RRAS/NAT:** enrutamiento y traducción de direcciones para que el puesto interno `W10-TRABAJO` pueda acceder a Internet a través de la interfaz WAN de `SRV-HOTEL`. No se utilizará RRAS/NAT para el cliente externo, que dispondrá de su propia conexión a Internet.
 - **Cloudflare Tunnel (`cloudflared`):** publicación temporal y exclusiva de la web pública durante la demostración externa, mediante una conexión saliente desde el servidor.
 
 La virtualización se realizará mediante el hipervisor disponible en el equipo. Docker no forma parte de la arquitectura elegida: los servicios se instalarán directamente en Windows Server 2022 para mantener una configuración coherente con los contenidos y recursos del proyecto.
@@ -58,11 +59,11 @@ La virtualización se realizará mediante el hipervisor disponible en el equipo.
 Los principales usuarios y participantes relacionados con el sistema serán:
 
 - **Clientes:** consultarán la información de la web pública y enviarán solicitudes de reserva. En el laboratorio se utilizarán datos ficticios. El equipo `W10-CLIENTE` representará a uno de estos usuarios externos.
-- **Personal de recepción:** utilizará `W10-RECEPCION`, unido al dominio, para acceder a la aplicación interna y gestionar las solicitudes.
-- **Dirección o administración:** utilizará `W10-DIRECCION`, unido al dominio, para consultar información y acceder a los documentos que le correspondan.
+- **Personal de recepción:** utilizará `W10-TRABAJO`, iniciando sesión con la cuenta de Windows correspondiente y accediendo a la aplicación con el usuario web de rol `recepcion`, que podrá gestionar solicitudes y los datos operativos autorizados.
+- **Dirección o administración:** utilizará el mismo `W10-TRABAJO`, pero iniciará sesión con su propia cuenta de Windows y en la aplicación con el usuario web de rol `direccion`, con permisos de consulta. No se crea una máquina virtual independiente para dirección.
 - **Administrador del sistema:** será responsable del dominio, los usuarios, los equipos, los servicios, las copias de seguridad y la seguridad de la infraestructura.
 
-La autenticación de Windows mediante Active Directory se utilizará para los trabajadores y los equipos internos (`W10-RECEPCION` y `W10-DIRECCION`). El equipo `W10-CLIENTE` permanecerá fuera del dominio. La autenticación de la zona de administración web será independiente en esta primera versión; no se integrará PHP con Active Directory para evitar añadir complejidad que no resulta necesaria para demostrar los objetivos principales.
+La autenticación de Windows mediante Active Directory se utilizará para las cuentas del personal y para el único equipo interno `W10-TRABAJO`. Las cuentas `usuarios_web` de MariaDB son independientes de las cuentas de Active Directory: se utilizarán para iniciar sesión en la aplicación y aplicar permisos propios de sus roles. No habrá inicio de sesión único entre ambos sistemas. `W10-CLIENTE` permanecerá fuera del dominio y utilizará la configuración DNS que le proporcione su NAT independiente o su router doméstico.
 
 ## 2.5. Oportunidad y límites del análisis
 
