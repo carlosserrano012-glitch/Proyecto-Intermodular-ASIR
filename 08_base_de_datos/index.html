@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>Base de datos - Proyecto Intermodular ASIR</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="..">Proyecto Intermodular ASIR</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href=".." class="nav-link">Inicio</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../01_introduccion/" class="nav-link">Introducción</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../02_analisis_contexto/" class="nav-link">Análisis del contexto</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../03_alcance/" class="nav-link">Alcance</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../04_requisitos/" class="nav-link">Requisitos</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../05_matriz_trazabilidad/" class="nav-link">Matriz de trazabilidad</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../06_arquitectura_tecnica/" class="nav-link">Arquitectura técnica</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../07_plan_implementacion_y_pruebas/" class="nav-link">Plan de implementación</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="./" class="nav-link active" aria-current="page">Base de datos</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../09_tecnologias_arquitectura_y_desarrollo/" class="nav-link">Tecnologías, Arquitectura y Desarrollo</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../07_plan_implementacion_y_pruebas/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../09_tecnologias_arquitectura_y_desarrollo/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#8-diseno-funcional-y-base-de-datos" class="nav-link">8. Diseño funcional y base de datos</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#81-identificacion-de-los-modulos-o-componentes-principales" class="nav-link">8.1. Identificación de los módulos o componentes principales</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#82-diagrama-de-casos-de-uso-hotel-perales" class="nav-link">8.2. Diagrama de casos de uso – Hotel Perales</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#83-diseno-de-la-base-de-datos" class="nav-link">8.3. Diseño de la base de datos</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="8-diseno-funcional-y-base-de-datos">8. Diseño funcional y base de datos</h1>
+<p>La solución propuesta para el <strong>Hotel Perales</strong> se divide en varios módulos y componentes que trabajan conjuntamente para proporcionar una infraestructura informática centralizada y una plataforma web de gestión de solicitudes de reserva.</p>
+<p>La arquitectura del proyecto se organiza en los siguientes módulos principales:</p>
+<h2 id="81-identificacion-de-los-modulos-o-componentes-principales">8.1. Identificación de los módulos o componentes principales</h2>
+<h3 id="811-modulo-de-infraestructura-y-virtualizacion">8.1.1. Módulo de infraestructura y virtualización</h3>
+<p>Este módulo comprende la creación y configuración del entorno virtualizado en el que se desarrollará el proyecto.</p>
+<p>Estará formado por <strong>tres máquinas virtuales</strong> con funciones diferenciadas:</p>
+<table>
+<thead>
+<tr>
+<th>Máquina virtual</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SRV-HOTEL</strong></td>
+<td>Servidor principal con Windows Server 2022. Alojará AD DS, DNS, DHCP, RRAS/NAT, IIS, PHP, MariaDB, recursos compartidos y copias de seguridad. Tendrá una interfaz WAN y una interfaz interna.</td>
+</tr>
+<tr>
+<td><strong>W10-TRABAJO</strong></td>
+<td>Único puesto Windows 10 del personal, unido al dominio. Desde él se probarán las cuentas de Windows y los perfiles <code>recepcion</code> y <code>direccion</code> de <code>usuarios_web</code>, que tendrán permisos diferentes.</td>
+</tr>
+<tr>
+<td><strong>W10-CLIENTE</strong></td>
+<td>Cliente Windows 10 para las comprobaciones finales, que simulará a una persona en su casa. Estará fuera del dominio y de <code>HOTEL-LAN</code>, con conexión NAT independiente del hipervisor; no recibirá IP del DHCP del hotel.</td>
+</tr>
+</tbody>
+</table>
+<p><code>SRV-HOTEL</code> y <code>W10-TRABAJO</code> se conectarán a la única red interna <code>HOTEL-LAN</code> (<code>192.168.50.0/24</code>). El servidor tendrá una segunda interfaz WAN conectada a NAT del hipervisor. <code>W10-CLIENTE</code> utilizará un adaptador NAT independiente, no conectado a <code>HOTEL-LAN</code>; representará la conexión de un visitante a través de su propio router doméstico o de la red NAT del hipervisor.</p>
+<h3 id="812-modulo-de-administracion-de-usuarios-y-equipos">8.1.2. Módulo de administración de usuarios y equipos</h3>
+<p>Este módulo estará basado en <strong>Active Directory Domain Services (AD DS)</strong>, instalado en Windows Server 2022.</p>
+<p>Su finalidad será centralizar la administración de las cuentas de usuario, grupos y equipos pertenecientes al entorno interno del hotel.</p>
+<p>Sus principales funcionalidades serán:</p>
+<ul>
+<li>Creación y administración de usuarios ficticios.</li>
+<li>Organización de usuarios y equipos mediante unidades organizativas (OU).</li>
+<li>Creación de grupos para recepción, dirección y administración técnica.</li>
+<li>Unión del único puesto interno <code>W10-TRABAJO</code> al dominio <code>hotelperales.test</code>.</li>
+<li>Aplicación de directivas de grupo (GPO).</li>
+<li>Configuración de políticas de contraseñas y bloqueo de sesión.</li>
+<li>Control de los permisos y privilegios de los usuarios.</li>
+</ul>
+<p>Este módulo permitirá demostrar la administración centralizada de los recursos del dominio.</p>
+<h3 id="813-modulo-de-servicios-de-red">8.1.3. Módulo de servicios de red</h3>
+<p>Este módulo agrupa los servicios necesarios para garantizar la comunicación, la asignación automática de parámetros y la resolución de nombres dentro de la infraestructura.</p>
+<p>Estará compuesto por:</p>
+<ul>
+<li><strong>DNS:</strong> permitirá resolver el nombre del dominio y los nombres internos de los servicios web. El puesto de trabajo utilizará el DNS de Active Directory; el cliente de pruebas recibirá DNS público.</li>
+<li><strong>DHCP:</strong> asignará automáticamente la dirección IP, la puerta de enlace y el DNS a <code>W10-TRABAJO</code> mediante un único ámbito para <code>HOTEL-LAN</code>. <code>W10-CLIENTE</code> recibirá su configuración de red del NAT independiente del hipervisor o de su router doméstico, no de <code>SRV-HOTEL</code>.</li>
+<li><strong>RRAS/NAT:</strong> permitirá que el servidor actúe como puerta de enlace de <code>W10-TRABAJO</code> y proporcione salida a Internet desde <code>HOTEL-LAN</code> mediante su interfaz WAN. No gestionará la conexión del cliente externo.</li>
+<li><strong>Configuración TCP/IP:</strong> mantendrá direcciones fijas en las interfaces del servidor y configuraciones dinámicas en los dos equipos Windows 10.</li>
+<li><strong>Firewall de Windows:</strong> limitará los servicios internos y administrativos a <code>HOTEL-LAN</code>. El cliente externo accederá únicamente a la web pública mediante Cloudflare Quick Tunnel; no tendrá conexión directa a la LAN del hotel ni a sus servicios privados.</li>
+</ul>
+<p>La infraestructura del hotel tendrá una única LAN interna de trabajo. El puesto <code>W10-TRABAJO</code> recibirá su configuración mediante el único ámbito DHCP del servidor y podrá salir a Internet mediante RRAS/NAT. <code>W10-CLIENTE</code> estará fuera de esa LAN y utilizará una conexión a Internet independiente. El DHCP del servidor solo se vinculará a <code>HOTEL-LAN</code>, nunca a WAN.</p>
+<h3 id="814-modulo-de-aplicacion-web">8.1.4. Módulo de aplicación web</h3>
+<p>Este módulo estará formado por una aplicación web desarrollada en <strong>PHP</strong> y alojada mediante <strong>Internet Information Services (IIS)</strong>.</p>
+<p>La aplicación se dividirá en dos zonas diferenciadas:</p>
+<h4 id="zona-publica">Zona pública</h4>
+<ul>
+<li>Presentación de la plataforma y del establecimiento.</li>
+<li>Consulta de habitaciones ficticias y sus características.</li>
+<li>Consulta de disponibilidad calculada a partir de los datos de prueba para una o varias habitaciones.</li>
+<li>Formulario para enviar solicitudes de reserva seleccionando una o varias habitaciones para las mismas fechas.</li>
+<li>Introducción de datos de contacto y fechas solicitadas.</li>
+<li>Confirmación de recepción de la solicitud, que quedará inicialmente pendiente.</li>
+</ul>
+<h4 id="zona-de-administracion">Zona de administración</h4>
+<ul>
+<li>Inicio de sesión mediante cuentas propias de la aplicación.</li>
+<li>Consulta de solicitudes recibidas y de las habitaciones incluidas en cada una.</li>
+<li>Modificación del estado de las solicitudes.</li>
+<li>Alta, modificación y desactivación de habitaciones.</li>
+<li>Consulta y modificación de los datos de clientes ficticios.</li>
+<li>Acceso diferenciado según los permisos de <code>usuarios_web</code>: recepción podrá gestionar solicitudes y datos operativos; dirección dispondrá de permisos de consulta.</li>
+</ul>
+<p>Ambas zonas estarán separadas mediante sitios de IIS diferentes:</p>
+<table>
+<thead>
+<tr>
+<th>Zona</th>
+<th style="text-align: right;">Puerto</th>
+<th>Acceso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pública</td>
+<td style="text-align: right;"><code>80</code></td>
+<td>Acceso desde <code>HOTEL-LAN</code> por <code>192.168.50.10:80</code> y desde el propio servidor por <code>127.0.0.1:80</code> para Cloudflare. El visitante externo accederá mediante la URL HTTPS del túnel, nunca mediante la IP privada del servidor.</td>
+</tr>
+<tr>
+<td>Administración</td>
+<td style="text-align: right;"><code>8080</code></td>
+<td>Acceso exclusivo desde <code>HOTEL-LAN</code>; no se publica mediante el túnel ni se expone a Internet.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="815-modulo-de-gestion-de-bases-de-datos">8.1.5. Módulo de gestión de bases de datos</h3>
+<p>Este módulo estará basado en <strong>MariaDB</strong> y será el encargado de almacenar de forma centralizada la información utilizada por la aplicación web.</p>
+<p>La base de datos se denominará <code>hotel_perales</code> y contará con cinco tablas:</p>
+<table>
+<thead>
+<tr>
+<th>Tabla</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>clientes</strong></td>
+<td>Almacena los datos de contacto de las personas que realizan solicitudes.</td>
+</tr>
+<tr>
+<td><strong>habitaciones</strong></td>
+<td>Contiene el código, tipo, capacidad y estado de las habitaciones.</td>
+</tr>
+<tr>
+<td><strong>reservas</strong></td>
+<td>Guarda los datos generales de cada solicitud: cliente, fechas, estado y, si existe, el usuario que la ha gestionado.</td>
+</tr>
+<tr>
+<td><strong>detalle_reservas</strong></td>
+<td>Relaciona cada reserva con las habitaciones que incluye. Cada fila representa una habitación.</td>
+</tr>
+<tr>
+<td><strong>usuarios_web</strong></td>
+<td>Almacena las cuentas de recepción y dirección para acceder a la zona de administración; sus credenciales y roles son independientes de Active Directory.</td>
+</tr>
+</tbody>
+</table>
+<p>La separación entre <code>reservas</code> y <code>detalle_reservas</code> permite que una solicitud incluya una o varias habitaciones. La aplicación PHP se conectará a MariaDB mediante una cuenta específica con permisos limitados sobre la base de datos del proyecto.</p>
+<h3 id="816-modulo-de-almacenamiento-y-recursos-compartidos">8.1.6. Módulo de almacenamiento y recursos compartidos</h3>
+<p>Este módulo permitirá centralizar y organizar la documentación interna de ejemplo mediante el servicio <strong>SMB de Windows Server</strong>.</p>
+<p>Se creará un recurso compartido para almacenar documentación ficticia, con diferentes carpetas y permisos según los grupos de Active Directory.</p>
+<p>Los principales grupos serán:</p>
+<ul>
+<li><strong>GG_Recepcion:</strong> acceso a la documentación necesaria para las tareas de recepción.</li>
+<li><strong>GG_Direccion:</strong> acceso a la documentación administrativa autorizada.</li>
+<li><strong>GG_TI:</strong> permisos necesarios para la administración y el mantenimiento técnico.</li>
+</ul>
+<p>Los permisos se configurarán mediante permisos de recurso compartido y permisos NTFS, evitando accesos no autorizados. Se comprobarán desde el mismo <code>W10-TRABAJO</code> mediante cuentas de dominio distintas.</p>
+<h3 id="817-modulo-de-seguridad-y-proteccion">8.1.7. Módulo de seguridad y protección</h3>
+<p>Este módulo reúne las medidas destinadas a proteger la infraestructura, los usuarios y la información almacenada.</p>
+<p>Las principales medidas serán:</p>
+<ul>
+<li>Configuración del Firewall de Windows.</li>
+<li>Protección antimalware mediante Microsoft Defender.</li>
+<li>Aplicación de políticas de contraseñas y bloqueo mediante GPO.</li>
+<li>Asignación de permisos mínimos necesarios.</li>
+<li>Separación de las cuentas administrativas y las cuentas de uso cotidiano.</li>
+<li>Protección de la zona de administración web mediante autenticación.</li>
+<li>Validación de los datos recibidos por los formularios.</li>
+<li>Utilización de consultas preparadas para reducir el riesgo de inyección SQL.</li>
+<li>Restricción del acceso a los servicios internos desde redes externas.</li>
+</ul>
+<h3 id="818-modulo-de-copias-de-seguridad-y-monitorizacion">8.1.8. Módulo de copias de seguridad y monitorización</h3>
+<p>Este módulo permitirá mantener respaldada la información importante y facilitar la supervisión del funcionamiento de la infraestructura.</p>
+<p>Se utilizarán <strong>Windows Server Backup</strong> y el <strong>Programador de tareas</strong> para automatizar las copias de seguridad de archivos y los volcados de la base de datos MariaDB.</p>
+<p>También se revisarán los registros de IIS y el Visor de eventos de Windows para identificar accesos e incidencias relevantes.</p>
+<p>Se realizará una prueba de restauración para comprobar que las copias generadas permiten recuperar correctamente la información.</p>
+<h3 id="819-modulo-de-acceso-externo-a-la-aplicacion">8.1.9. Módulo de acceso externo a la aplicación</h3>
+<p>Para las comprobaciones finales, <code>W10-CLIENTE</code> se configurará con un adaptador NAT independiente del hipervisor. Recibirá su dirección IP, puerta de enlace y DNS del servicio NAT del hipervisor, como un equipo doméstico los recibiría de su router. No utilizará el ámbito DHCP de <code>SRV-HOTEL</code>, no tendrá como puerta de enlace al servidor y su tráfico hacia Internet no atravesará RRAS/NAT del hotel. Tampoco tendrá una interfaz ni una ruta hacia <code>HOTEL-LAN</code>.</p>
+<p>La web pública se publicará temporalmente mediante <strong>Cloudflare Quick Tunnel</strong>. <code>cloudflared</code> se ejecutará en <code>SRV-HOTEL</code> y mantendrá una conexión saliente a Cloudflare por la interfaz WAN. El usuario externo accederá a la URL HTTPS temporal desde su propia conexión a Internet; el túnel apuntará exclusivamente al origen local <code>127.0.0.1:80</code> del sitio público de IIS. No se abrirán puertos entrantes ni se publicarán la zona administrativa, Active Directory, DNS interno, SMB o MariaDB.</p>
+<p>Esta funcionalidad tendrá únicamente fines demostrativos y de pruebas, no se utilizará como sistema de producción.</p>
+<h2 id="82-diagrama-de-casos-de-uso-hotel-perales">8.2. Diagrama de casos de uso – Hotel Perales</h2>
+<p>El siguiente diagrama representa las principales funcionalidades del sistema propuesto para el <strong>Hotel Perales</strong> y los diferentes perfiles de usuario que interactuarán con él.</p>
+<p><img alt="Diagrama de casos de uso" src="https://raw.githubusercontent.com/carlosserrano012-glitch/Proyecto-Intermodular-ASIR/main/assets/img/DiagramaDeCasosDeUso.png" /></p>
+<p>Se identifican cuatro actores principales: <strong>cliente, personal de recepción, dirección y administrador del sistema</strong>. Cada uno dispone de diferentes funcionalidades en función de sus responsabilidades y de los permisos de acceso establecidos.</p>
+<hr />
+<h3 id="821-identificacion-de-los-actores">8.2.1. Identificación de los actores</h3>
+<h4 id="cliente">Cliente</h4>
+<p>Representa a cualquier persona que accede a la página web pública del hotel. No necesita disponer de una cuenta ni pertenecer al dominio para utilizar las funcionalidades públicas.</p>
+<p><strong>Principales acciones:</strong></p>
+<ul>
+<li>Consultar información del hotel.</li>
+<li>Consultar las habitaciones disponibles.</li>
+<li>Consultar la disponibilidad de las habitaciones.</li>
+<li>Enviar una solicitud de reserva mediante el formulario web, seleccionando una o varias habitaciones para las mismas fechas.</li>
+</ul>
+<h4 id="personal-de-recepcion">Personal de recepción</h4>
+<p>Representa a los trabajadores encargados de atender y gestionar las solicitudes de reserva. Accederán a la aplicación desde el único puesto interno <code>W10-TRABAJO</code>. No habrá un equipo virtual distinto para recepción: el perfil se seleccionará mediante la cuenta <code>usuarios_web</code> correspondiente.</p>
+<p><strong>Principales acciones:</strong></p>
+<ul>
+<li>Iniciar sesión en la zona de administración.</li>
+<li>Consultar las solicitudes recibidas.</li>
+<li>Gestionar las solicitudes de reserva.</li>
+<li>Actualizar el estado de las solicitudes.</li>
+<li>Gestionar los datos de los clientes.</li>
+<li>Gestionar las habitaciones registradas en el sistema.</li>
+</ul>
+<p>La gestión de solicitudes incluye su revisión y las operaciones necesarias para su seguimiento. La actualización del estado permite indicar si una solicitud está pendiente, confirmada, rechazada o cancelada.</p>
+<h4 id="direccion">Dirección</h4>
+<p>Representa al personal responsable de la supervisión y consulta de la información administrativa del establecimiento. Utilizará el mismo <code>W10-TRABAJO</code> que recepción, pero iniciará sesión en la aplicación con una cuenta <code>usuarios_web</code> de rol <code>direccion</code>, con permisos de consulta.</p>
+<p><strong>Principales acciones:</strong></p>
+<ul>
+<li>Iniciar sesión en la aplicación.</li>
+<li>Consultar información general del sistema.</li>
+<li>Consultar las solicitudes de reserva.</li>
+<li>Consultar la documentación almacenada en las carpetas compartidas a las que tenga acceso.</li>
+</ul>
+<h4 id="administrador-del-sistema">Administrador del sistema</h4>
+<p>Es el responsable del mantenimiento y la administración de la infraestructura informática del proyecto.</p>
+<p><strong>Principales acciones:</strong></p>
+<ul>
+<li>Administrar usuarios, grupos y equipos mediante Active Directory.</li>
+<li>Gestionar los permisos y las carpetas compartidas.</li>
+<li>Configurar y mantener los servicios de red y web.</li>
+<li>Realizar copias de seguridad y restauraciones.</li>
+<li>Revisar los registros y eventos del sistema.</li>
+<li>Aplicar políticas de seguridad a los equipos y usuarios.</li>
+</ul>
+<hr />
+<h3 id="822-descripcion-general-del-funcionamiento">8.2.2. Descripción general del funcionamiento</h3>
+<p>El funcionamiento del sistema se divide principalmente en dos entornos: la <strong>aplicación web</strong> y la <strong>infraestructura informática interna</strong>.</p>
+<p>Por un lado, los clientes podrán acceder a la zona pública de la aplicación para consultar información del hotel, visualizar las habitaciones y comprobar su disponibilidad. También podrán enviar solicitudes que incluyan una o varias habitaciones para las mismas fechas. La solicitud general se almacenará en <code>reservas</code> y cada habitación seleccionada se registrará en <code>detalle_reservas</code>. Las solicitudes quedarán inicialmente con estado <code>pendiente</code> hasta que sean revisadas por el personal autorizado.</p>
+<p>Por otro lado, el personal de recepción y dirección utilizará el mismo puesto <code>W10-TRABAJO</code>. Podrá iniciar sesión en Windows con cuentas de dominio distintas y acceder a las funciones de la aplicación mediante las cuentas <code>usuarios_web</code> correspondientes. Los permisos de Windows/SMB dependen de Active Directory y los permisos de la aplicación dependen del rol almacenado en MariaDB; ambos sistemas son independientes.</p>
+<p>El personal de recepción será el encargado de revisar y gestionar las solicitudes recibidas, actualizar sus estados y mantener la información de clientes y habitaciones.</p>
+<p>La dirección podrá consultar la información y las solicitudes de reserva, además de acceder a la documentación compartida que le corresponda.</p>
+<p>Por último, el administrador del sistema tendrá responsabilidades centradas en la configuración, el mantenimiento y la seguridad de los servicios informáticos, así como en la administración de usuarios y equipos mediante Active Directory.</p>
+<hr />
+<h3 id="823-organizacion-de-las-funcionalidades">8.2.3. Organización de las funcionalidades</h3>
+<p>Las funcionalidades representadas en el diagrama se agrupan según el tipo de usuario:</p>
+<table>
+<thead>
+<tr>
+<th>Perfil</th>
+<th>Funcionalidades principales</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cliente</strong></td>
+<td>Consultar información del hotel, visualizar habitaciones, comprobar disponibilidad y enviar solicitudes que pueden incluir varias habitaciones para las mismas fechas.</td>
+</tr>
+<tr>
+<td><strong>Recepción</strong></td>
+<td>Consultar y gestionar solicitudes, actualizar estados y mantener los datos de clientes y habitaciones.</td>
+</tr>
+<tr>
+<td><strong>Dirección</strong></td>
+<td>Consultar información del sistema y solicitudes de reserva, además de acceder a la documentación compartida autorizada.</td>
+</tr>
+<tr>
+<td><strong>Administrador del sistema</strong></td>
+<td>Mantener la infraestructura, gestionar usuarios y permisos, configurar servicios, aplicar medidas de seguridad y realizar copias de respaldo.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="824-consideraciones-de-acceso-y-seguridad">8.2.4. Consideraciones de acceso y seguridad</h3>
+<p>El acceso a las funcionalidades estará limitado según el perfil y las responsabilidades de cada actor.</p>
+<p>La zona pública podrá utilizarse sin autenticación, ya que está destinada a los visitantes de la web. En cambio, la zona de administración requerirá iniciar sesión mediante las cuentas propias de la aplicación.</p>
+<p>La autenticación de la aplicación web será independiente de Active Directory. <code>usuarios_web</code> contiene las cuentas de acceso web de recepción y dirección. Active Directory se utilizará para gestionar las cuentas de Windows, los grupos y el único equipo interno unido al dominio. Por tanto, probar dos perfiles de aplicación no requiere dos máquinas virtuales. La aplicación comprobará los permisos del rol en el servidor PHP en cada operación. La cuenta <code>recepcion</code> podrá gestionar; la cuenta <code>direccion</code> será de consulta y no podrá ejecutar operaciones de escritura.</p>
+<p>Además, los permisos de acceso a las carpetas compartidas se establecerán mediante grupos de Active Directory, evitando que los usuarios puedan consultar documentación que no les corresponda.</p>
+<p>Las funciones de administración técnica estarán reservadas al administrador del sistema, con el objetivo de mantener la seguridad y el correcto funcionamiento de la infraestructura.</p>
+<p>Por último, se utilizarán datos ficticios durante las pruebas, ya que se trata de una simulación académica que no estará conectada a los sistemas reales del Hotel Perales.</p>
+<h2 id="83-diseno-de-la-base-de-datos">8.3. Diseño de la base de datos</h2>
+<p>La base de datos <code>hotel_perales</code> se ha diseñado para guardar los datos de los clientes, las habitaciones, las solicitudes de reserva y las cuentas del personal. Una misma solicitud puede incluir varias habitaciones, por lo que se utiliza una tabla de detalle para relacionarlas.</p>
+<h3 id="831-tablas">8.3.1. Tablas</h3>
+<table>
+<thead>
+<tr>
+<th>Tabla</th>
+<th>Información que almacena</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>clientes</code></td>
+<td>Identificador, nombre, apellidos, correo electrónico, teléfono y fecha de alta.</td>
+</tr>
+<tr>
+<td><code>habitaciones</code></td>
+<td>Identificador, código, tipo, capacidad, estado y descripción.</td>
+</tr>
+<tr>
+<td><code>usuarios_web</code></td>
+<td>Identificador, nombre de usuario, hash de la contraseña, rol, estado de la cuenta y fecha de creación. El rol <code>recepcion</code> permite gestionar; el rol <code>direccion</code> permite consultar. Estas cuentas son propias de la aplicación y no sustituyen a Active Directory.</td>
+</tr>
+<tr>
+<td><code>reservas</code></td>
+<td>Identificador, cliente, usuario responsable de la gestión si lo hay, fechas de entrada y salida, fecha de solicitud, fecha de gestión y estado.</td>
+</tr>
+<tr>
+<td><code>detalle_reservas</code></td>
+<td>Identificador del detalle, reserva a la que pertenece y habitación incluida. Cada registro representa una habitación dentro de una reserva.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="832-modelo-entidad-relacion">8.3.2. Modelo entidad-relación</h3>
+<p>El modelo entidad-relación representa las cinco tablas y las relaciones entre ellas. Sus cardinalidades son las siguientes:</p>
+<ul>
+<li><strong>CLIENTES – REALIZA – RESERVAS:</strong> un cliente puede realizar cero o muchas reservas <code>(0,N)</code>. Cada reserva pertenece a un único cliente <code>(1,1)</code>.</li>
+<li><strong>RESERVAS – INCLUYE – DETALLE_RESERVAS:</strong> una reserva debe incluir uno o varios detalles <code>(1,N)</code>. Cada detalle pertenece a una única reserva <code>(1,1)</code>.</li>
+<li><strong>DETALLE_RESERVAS – APARECE EN – HABITACIONES:</strong> cada detalle corresponde a una única habitación <code>(1,1)</code>. Una habitación puede no aparecer en ninguna reserva o aparecer en varias a lo largo del tiempo <code>(0,N)</code>.</li>
+<li><strong>USUARIOS_WEB – GESTIONA – RESERVAS:</strong> un usuario puede gestionar cero o muchas reservas <code>(0,N)</code>. Una reserva puede no tener un usuario responsable o tener uno <code>(0,1)</code>.</li>
+</ul>
+<p><img alt="Modelo ER" src="https://raw.githubusercontent.com/carlosserrano012-glitch/Proyecto-Intermodular-ASIR/main/assets/img/Diagrama_ER_de_Reservas_Hoteleras.png" /></p>
+<h3 id="833-modelo-relacional">8.3.3. Modelo relacional</h3>
+<p>El modelo relacional se implementa en MariaDB mediante el script SQL. En él se define la base de datos <code>hotel_perales</code>, las cinco tablas, sus campos y las restricciones que relacionan los datos.</p>
+<p>De forma resumida, las claves principales y las relaciones son:</p>
+<ul>
+<li><code>clientes</code>: clave primaria <code>id_cliente</code>.</li>
+<li><code>habitaciones</code>: clave primaria <code>id_habitacion</code>.</li>
+<li><code>usuarios_web</code>: clave primaria <code>id_usuario</code>.</li>
+<li><code>reservas</code>: clave primaria <code>id_reserva</code>; <code>id_cliente</code> es clave foránea hacia <code>clientes</code> e <code>id_usuario_gestion</code> es una clave foránea opcional hacia <code>usuarios_web</code>.</li>
+<li><code>detalle_reservas</code>: clave primaria <code>id_detalle</code>; <code>id_reserva</code> es clave foránea hacia <code>reservas</code> e <code>id_habitacion</code> es clave foránea hacia <code>habitaciones</code>.</li>
+</ul>
+<p>El siguiente código SQL permite crear la base de datos <code>hotel_perales</code> y sus cinco tablas. Se incluyen las claves primarias, claves foráneas y restricciones necesarias para mantener la coherencia de los datos.</p>
+<pre><code class="language-sql">-- Base de datos del proyecto de reservas del Hotel Perales.
+CREATE DATABASE IF NOT EXISTS hotel_perales
+    CHARACTER SET utf8mb4
+    COLLATE utf8mb4_unicode_ci;
+
+USE hotel_perales;
+
+
+-- 1. Clientes que envían solicitudes de reserva.
+CREATE TABLE clientes (
+    id_cliente INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(80) NOT NULL,
+    apellidos VARCHAR(120) NOT NULL,
+    email VARCHAR(254) NOT NULL,
+    telefono VARCHAR(20) NULL,
+    fecha_alta DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB
+  DEFAULT CHARSET=utf8mb4
+  COLLATE=utf8mb4_unicode_ci;
+
+
+-- 2. Habitaciones del hotel y su estado de uso.
+CREATE TABLE habitaciones (
+    id_habitacion INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    codigo VARCHAR(10) NOT NULL UNIQUE,
+    tipo VARCHAR(40) NOT NULL,
+    capacidad TINYINT UNSIGNED NOT NULL,
+    estado ENUM('activa', 'mantenimiento', 'inactiva')
+        NOT NULL DEFAULT 'activa',
+    descripcion VARCHAR(255) NULL,
+
+    CONSTRAINT chk_habitaciones_capacidad
+        CHECK (capacidad &gt; 0)
+) ENGINE=InnoDB
+  DEFAULT CHARSET=utf8mb4
+  COLLATE=utf8mb4_unicode_ci;
+
+
+-- 3. Cuentas de acceso a la aplicación para recepción y dirección.
+-- Son independientes de las cuentas de Windows gestionadas con Active Directory.
+CREATE TABLE usuarios_web (
+    id_usuario INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    nombre_usuario VARCHAR(50) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    rol ENUM('recepcion', 'direccion') NOT NULL,
+    activo TINYINT(1) NOT NULL DEFAULT 1,
+    fecha_creacion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT chk_usuarios_web_activo
+        CHECK (activo IN (0, 1))
+) ENGINE=InnoDB
+  DEFAULT CHARSET=utf8mb4
+  COLLATE=utf8mb4_unicode_ci;
+
+
+-- 4. Solicitud general de un cliente, con fechas y estado.
+-- Una reserva puede incluir varias habitaciones.
+CREATE TABLE reservas (
+    id_reserva INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    id_cliente INT UNSIGNED NOT NULL,
+    id_usuario_gestion INT UNSIGNED NULL,
+    fecha_entrada DATE NOT NULL,
+    fecha_salida DATE NOT NULL,
+    fecha_solicitud DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    fecha_gestion DATETIME NULL,
+    estado ENUM('pendiente', 'confirmada', 'rechazada', 'cancelada')
+        NOT NULL DEFAULT 'pendiente',
+
+    INDEX idx_reservas_estado_fechas
+        (estado, fecha_entrada, fecha_salida),
+
+    CONSTRAINT chk_reservas_fechas
+        CHECK (fecha_salida &gt; fecha_entrada),
+
+    CONSTRAINT fk_reservas_cliente
+        FOREIGN KEY (id_cliente)
+        REFERENCES clientes(id_cliente)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT,
+
+    CONSTRAINT fk_reservas_usuario_gestion
+        FOREIGN KEY (id_usuario_gestion)
+        REFERENCES usuarios_web(id_usuario)
+        ON UPDATE CASCADE
+        ON DELETE SET NULL
+) ENGINE=InnoDB
+  DEFAULT CHARSET=utf8mb4
+  COLLATE=utf8mb4_unicode_ci;
+
+
+-- 5. Habitaciones incluidas en cada reserva: una fila por habitación.
+-- Una reserva debe crearse con al menos un detalle desde la aplicación PHP.
+CREATE TABLE detalle_reservas (
+    id_detalle INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    id_reserva INT UNSIGNED NOT NULL,
+    id_habitacion INT UNSIGNED NOT NULL,
+
+    -- Impide repetir una habitación dentro de la misma reserva.
+    CONSTRAINT uq_detalle_reserva_habitacion
+        UNIQUE (id_reserva, id_habitacion),
+
+    -- Facilita localizar las reservas en las que aparece una habitación.
+    INDEX idx_detalle_habitacion_reserva
+        (id_habitacion, id_reserva),
+
+    CONSTRAINT fk_detalle_reserva
+        FOREIGN KEY (id_reserva)
+        REFERENCES reservas(id_reserva)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+
+    CONSTRAINT fk_detalle_habitacion
+        FOREIGN KEY (id_habitacion)
+        REFERENCES habitaciones(id_habitacion)
+        ON UPDATE CASCADE
+        ON DELETE RESTRICT
+) ENGINE=InnoDB
+  DEFAULT CHARSET=utf8mb4
+  COLLATE=utf8mb4_unicode_ci;
+</code></pre>
+<h3 id="834-restricciones-y-reglas-principales">8.3.4. Restricciones y reglas principales</h3>
+<p>El script SQL incluye las siguientes comprobaciones para mantener la coherencia de los datos:</p>
+<ul>
+<li>El código de cada habitación y el nombre de cada usuario web no se pueden repetir.</li>
+<li>La capacidad de una habitación debe ser mayor que cero.</li>
+<li>El campo <code>activo</code> de <code>usuarios_web</code> solo admite los valores <code>0</code> y <code>1</code>.</li>
+<li>La fecha de salida debe ser posterior a la fecha de entrada.</li>
+<li>La misma habitación no puede aparecer dos veces en una misma reserva.</li>
+<li>Las claves foráneas impiden crear relaciones con clientes, habitaciones, usuarios o reservas que no existan.</li>
+</ul>
+<p>Cuando se elimina una reserva, también se eliminan sus filas de <code>detalle_reservas</code>. En cambio, no se permite eliminar un cliente que tenga reservas relacionadas ni una habitación que aparezca en un detalle. Si se elimina un usuario que figura como responsable de una reserva, la reserva se conserva y el campo <code>id_usuario_gestion</code> queda vacío.</p>
+<p>La aplicación PHP deberá aplicar las siguientes reglas además de las restricciones SQL:</p>
+<ul>
+<li>Una solicitud debe incluir al menos una habitación. La inserción de la fila en <code>reservas</code> y de sus filas en <code>detalle_reservas</code> se hará dentro de una transacción; si no se selecciona ninguna habitación o falla una inserción, se revertirá toda la operación.</li>
+<li>Solo las reservas con estado <code>confirmada</code> bloquearán la disponibilidad. Las solicitudes <code>pendiente</code>, <code>rechazada</code> o <code>cancelada</code> no bloquearán por sí solas las fechas.</li>
+<li>Solo se ofrecerán habitaciones con estado <code>activa</code>. Las habitaciones en <code>mantenimiento</code> o <code>inactiva</code> no podrán seleccionarse ni confirmarse.</li>
+<li>Antes de confirmar una solicitud, se comprobará cada habitación incluida y se evitará cualquier solapamiento con otra reserva confirmada. La condición de solapamiento será <code>fecha_entrada_existente &lt; fecha_salida_solicitada</code> y <code>fecha_salida_existente &gt; fecha_entrada_solicitada</code>.</li>
+<li>La comprobación de disponibilidad se repetirá al confirmar, no solo al mostrar resultados al cliente. Si alguna habitación no está disponible, se impedirá confirmar la solicitud completa.</li>
+<li>El rol <code>recepcion</code> podrá gestionar solicitudes y datos operativos; el rol <code>direccion</code> será de consulta. La aplicación debe validar los permisos en el servidor, no únicamente ocultar controles en pantalla.</li>
+</ul>
+<p>RF06 queda limitado a consultar solicitudes y actualizar su estado. Las fechas y las habitaciones de una solicitud ya enviada no se modificarán en esta versión; ante un error se registrará una nueva solicitud y se gestionará la anterior como cancelada o rechazada, según corresponda.</p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

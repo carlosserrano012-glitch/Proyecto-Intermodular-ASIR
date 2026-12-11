@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>Plan de implementación - Proyecto Intermodular ASIR</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="..">Proyecto Intermodular ASIR</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href=".." class="nav-link">Inicio</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../01_introduccion/" class="nav-link">Introducción</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../02_analisis_contexto/" class="nav-link">Análisis del contexto</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../03_alcance/" class="nav-link">Alcance</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../04_requisitos/" class="nav-link">Requisitos</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../05_matriz_trazabilidad/" class="nav-link">Matriz de trazabilidad</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../06_arquitectura_tecnica/" class="nav-link">Arquitectura técnica</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="./" class="nav-link active" aria-current="page">Plan de implementación</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../08_base_de_datos/" class="nav-link">Base de datos</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../09_tecnologias_arquitectura_y_desarrollo/" class="nav-link">Tecnologías, Arquitectura y Desarrollo</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href="../06_arquitectura_tecnica/" class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../08_base_de_datos/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#7-plan-de-implementacion-y-pruebas" class="nav-link">7. Plan de implementación y pruebas</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#71-secuencia-de-implementacion" class="nav-link">7.1. Secuencia de implementación</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#72-pruebas-de-infraestructura-dhcp-y-red" class="nav-link">7.2. Pruebas de infraestructura, DHCP y red</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#73-pruebas-de-aplicacion-y-base-de-datos" class="nav-link">7.3. Pruebas de aplicación y base de datos</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#74-pruebas-de-permisos-y-seguridad" class="nav-link">7.4. Pruebas de permisos y seguridad</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#75-pruebas-de-copias-de-seguridad" class="nav-link">7.5. Pruebas de copias de seguridad</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#76-registro-de-incidencias-y-resultados" class="nav-link">7.6. Registro de incidencias y resultados</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#77-observacion-sobre-el-entorno-de-laboratorio" class="nav-link">7.7. Observación sobre el entorno de laboratorio</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="7-plan-de-implementacion-y-pruebas">7. Plan de implementación y pruebas</h1>
+<h2 id="71-secuencia-de-implementacion">7.1. Secuencia de implementación</h2>
+<p>La implementación se realizará de forma progresiva. Cada fase deberá probarse antes de continuar con la siguiente. La infraestructura constará de tres máquinas virtuales y <strong>una única LAN interna del hotel</strong> (<code>HOTEL-LAN</code>), además de las conexiones WAN/NAT independientes necesarias para el servidor y para simular al visitante externo.</p>
+<table>
+<thead>
+<tr>
+<th>Fase</th>
+<th>Tareas principales</th>
+<th>Evidencia que se conservará</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Preparación</td>
+<td>Crear o revisar las tres máquinas virtuales (<code>SRV-HOTEL</code>, <code>W10-TRABAJO</code> y <code>W10-CLIENTE</code>); crear la red interna <code>HOTEL-LAN</code>; conectar el servidor y el cliente externo a NAT independientes del hipervisor</td>
+<td>Capturas de las tres máquinas y de los adaptadores de red</td>
+</tr>
+<tr>
+<td>2. Servidor</td>
+<td>Renombrar Windows Server; configurar IP fija <code>192.168.50.10/24</code> en <code>HOTEL-LAN</code>; comprobar que la interfaz WAN obtiene conexión por NAT</td>
+<td>Capturas de nombre, IP y estado de las interfaces</td>
+</tr>
+<tr>
+<td>3. Dominio y DNS</td>
+<td>Instalar AD DS y DNS, crear <code>hotelperales.test</code>, configurar la zona y los reenviadores DNS; evitar el registro DNS de la interfaz WAN</td>
+<td>Capturas de Administrador del servidor, Active Directory y DNS</td>
+</tr>
+<tr>
+<td>4. DHCP</td>
+<td>Instalar y autorizar DHCP en Active Directory; crear un único ámbito para <code>HOTEL-LAN</code>; configurar puerta de enlace y DNS para <code>W10-TRABAJO</code></td>
+<td>Capturas de autorización, ámbito, opciones y concesión DHCP</td>
+</tr>
+<tr>
+<td>5. Enrutamiento y NAT</td>
+<td>Instalar RRAS; marcar WAN como interfaz pública con NAT y <code>HOTEL-LAN</code> como privada; comprobar salida a Internet desde el puesto interno</td>
+<td>Capturas de RRAS/NAT y pruebas de navegación</td>
+</tr>
+<tr>
+<td>6. Usuarios y políticas</td>
+<td>Crear OU, grupos y cuentas de Windows para el personal; configurar GPO básicas; preparar los roles <code>recepcion</code> y <code>direccion</code> de la aplicación</td>
+<td>Capturas de usuarios, grupos, GPO y roles de la aplicación</td>
+</tr>
+<tr>
+<td>7. Puesto del personal</td>
+<td>Conectar <code>W10-TRABAJO</code> a <code>HOTEL-LAN</code>; obtener su IP por DHCP; verificar DNS y unirlo al dominio; probar distintas cuentas de Windows desde el mismo equipo</td>
+<td>Capturas de concesión DHCP, unión al dominio e inicio de sesión</td>
+</tr>
+<tr>
+<td>8. Cliente externo de pruebas</td>
+<td>Conectar <code>W10-CLIENTE</code> a un NAT independiente del hipervisor, no a <code>HOTEL-LAN</code>; comprobar que obtiene IP/DNS del hipervisor y tiene Internet sin pasar por <code>SRV-HOTEL</code></td>
+<td>Capturas de adaptador, <code>ipconfig /all</code> y navegación independiente</td>
+</tr>
+<tr>
+<td>9. Servicios web y BD</td>
+<td>Instalar IIS, PHP y MariaDB; crear la base de datos y comprobar la conexión</td>
+<td>Capturas de IIS, páginas de prueba y tablas de MariaDB</td>
+</tr>
+<tr>
+<td>10. Aplicación</td>
+<td>Crear el sitio público y la zona administrativa separada y conectarlos con la base de datos; implementar solicitudes con una o varias habitaciones y permisos por rol</td>
+<td>Pruebas de formulario, alta, consulta, habitaciones asociadas y permisos de <code>usuarios_web</code></td>
+</tr>
+<tr>
+<td>11. Recursos compartidos</td>
+<td>Crear la carpeta SMB y aplicar permisos por grupos; probar los accesos desde <code>W10-TRABAJO</code> iniciando sesión con las cuentas de Windows correspondientes</td>
+<td>Pruebas de acceso permitido y denegado</td>
+</tr>
+<tr>
+<td>12. Seguridad</td>
+<td>Configurar firewall, Defender y GPO; limitar la zona administrativa a <code>HOTEL-LAN</code>; evitar publicar servicios internos</td>
+<td>Capturas de reglas, directivas y comprobaciones de acceso</td>
+</tr>
+<tr>
+<td>13. Copias</td>
+<td>Programar el volcado de MariaDB y las copias de archivos</td>
+<td>Registro de ejecución y archivos de respaldo generados</td>
+</tr>
+<tr>
+<td>14. Túnel externo</td>
+<td>Ejecutar <code>cloudflared</code> en <code>SRV-HOTEL</code> y apuntarlo solo al sitio público de IIS; abrir la URL HTTPS desde <code>W10-CLIENTE</code> usando su conexión independiente</td>
+<td>Captura de la URL temporal y prueba de consulta y envío de formulario desde el cliente externo</td>
+</tr>
+<tr>
+<td>15. Verificación y cierre</td>
+<td>Ejecutar pruebas funcionales, DHCP de HOTEL-LAN, salida a Internet del puesto interno, acceso externo, permisos y restauración; actualizar documentación y preparar la defensa</td>
+<td>Tabla de resultados, evidencias y repositorio actualizado</td>
+</tr>
+</tbody>
+</table>
+<h2 id="72-pruebas-de-infraestructura-dhcp-y-red">7.2. Pruebas de infraestructura, DHCP y red</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prueba</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PT01</td>
+<td>Comprobar las interfaces de <code>SRV-HOTEL</code></td>
+<td>WAN obtiene configuración de la red NAT del hipervisor y <code>HOTEL-LAN</code> conserva <code>192.168.50.10/24</code></td>
+</tr>
+<tr>
+<td>PT02</td>
+<td>Comprobar conectividad entre servidor y puesto de trabajo</td>
+<td><code>SRV-HOTEL</code> y <code>W10-TRABAJO</code> se comunican en <code>HOTEL-LAN</code></td>
+</tr>
+<tr>
+<td>PT03</td>
+<td>Renovar la concesión DHCP de <code>W10-TRABAJO</code></td>
+<td>Recibe una IP del ámbito <code>192.168.50.100-192.168.50.199</code>, puerta de enlace <code>192.168.50.10</code> y DNS <code>192.168.50.10</code></td>
+</tr>
+<tr>
+<td>PT04</td>
+<td>Consultar el DNS del dominio desde <code>W10-TRABAJO</code></td>
+<td>Resuelve <code>hotelperales.test</code> y los registros internos mediante <code>192.168.50.10</code></td>
+</tr>
+<tr>
+<td>PT05</td>
+<td>Consultar <code>reservas.hotelperales.test</code> desde <code>W10-TRABAJO</code></td>
+<td>El nombre resuelve a la IP interna del servidor web</td>
+</tr>
+<tr>
+<td>PT06</td>
+<td>Comprobar la unión de <code>W10-TRABAJO</code> al dominio</td>
+<td>El equipo aparece en Active Directory y permite iniciar sesión con cuentas de Windows de prueba</td>
+</tr>
+<tr>
+<td>PT07</td>
+<td>Comprobar una directiva de grupo</td>
+<td>La configuración aplicada aparece en <code>W10-TRABAJO</code>, por ejemplo mediante <code>gpresult</code></td>
+</tr>
+<tr>
+<td>PT08</td>
+<td>Comprobar la salida a Internet desde <code>W10-TRABAJO</code></td>
+<td>El puesto navega utilizando <code>192.168.50.10</code> como puerta de enlace y la salida NAT de <code>SRV-HOTEL</code></td>
+</tr>
+<tr>
+<td>PT09</td>
+<td>Comprobar la conexión de <code>W10-CLIENTE</code></td>
+<td>Obtiene IP, puerta de enlace y DNS del NAT independiente del hipervisor; no utiliza DHCP ni RRAS/NAT de <code>SRV-HOTEL</code></td>
+</tr>
+<tr>
+<td>PT10</td>
+<td>Comprobar la navegación independiente desde <code>W10-CLIENTE</code></td>
+<td>Puede acceder a Internet directamente mediante el NAT del hipervisor, simulando un router doméstico; su tráfico no atraviesa <code>SRV-HOTEL</code></td>
+</tr>
+<tr>
+<td>PT11</td>
+<td>Abrir la URL temporal del túnel desde <code>W10-CLIENTE</code></td>
+<td>Se muestra la web pública HTTPS mediante Cloudflare desde la conexión externa independiente</td>
+</tr>
+<tr>
+<td>PT12</td>
+<td>Comprobar que el túnel no publica la zona administrativa</td>
+<td>La URL temporal solo muestra el sitio público; la administración, SMB, DNS interno y MariaDB no están publicados</td>
+</tr>
+<tr>
+<td>PT13</td>
+<td>Comprobar que el cliente externo no está conectado a <code>HOTEL-LAN</code></td>
+<td><code>W10-CLIENTE</code> no tiene adaptador en la red interna ni ruta privada hacia <code>192.168.50.0/24</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="73-pruebas-de-aplicacion-y-base-de-datos">7.3. Pruebas de aplicación y base de datos</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prueba</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PA01</td>
+<td>Abrir la web pública desde <code>W10-TRABAJO</code></td>
+<td>Se muestra la página web alojada en IIS</td>
+</tr>
+<tr>
+<td>PA02</td>
+<td>Abrir la web pública desde <code>W10-CLIENTE</code> mediante el túnel temporal</td>
+<td>Se muestra la página pública mediante HTTPS</td>
+</tr>
+<tr>
+<td>PA03</td>
+<td>Consultar habitaciones de ejemplo</td>
+<td>Se muestran los registros almacenados en MariaDB y solo se ofrecen habitaciones activas</td>
+</tr>
+<tr>
+<td>PA04</td>
+<td>Enviar una solicitud con datos ficticios desde <code>W10-CLIENTE</code>, utilizando la URL HTTPS pública</td>
+<td>Se guarda una solicitud con estado <code>pendiente</code></td>
+</tr>
+<tr>
+<td>PA05</td>
+<td>Acceder a la zona administrativa sin iniciar sesión</td>
+<td>El acceso se rechaza o redirige al inicio de sesión</td>
+</tr>
+<tr>
+<td>PA06</td>
+<td>Iniciar sesión con el usuario web de rol <code>recepcion</code> desde <code>W10-TRABAJO</code></td>
+<td>Se permite gestionar solicitudes y las operaciones de clientes/habitaciones autorizadas</td>
+</tr>
+<tr>
+<td>PA07</td>
+<td>Iniciar sesión con el usuario web de rol <code>direccion</code> desde <code>W10-TRABAJO</code></td>
+<td>Se permite consultar información, pero no modificar solicitudes, clientes ni habitaciones</td>
+</tr>
+<tr>
+<td>PA08</td>
+<td>Intentar realizar una operación de escritura con el rol <code>direccion</code></td>
+<td>La aplicación deniega la operación tanto en la interfaz como en el servidor</td>
+</tr>
+<tr>
+<td>PA09</td>
+<td>Actualizar el estado de una solicitud con el rol <code>recepcion</code></td>
+<td>El cambio queda guardado en la base de datos y se registra el usuario que la gestiona</td>
+</tr>
+<tr>
+<td>PA10</td>
+<td>Introducir datos no válidos en el formulario</td>
+<td>La aplicación valida los campos y no almacena datos incorrectos</td>
+</tr>
+<tr>
+<td>PA11</td>
+<td>Comprobar los permisos de la cuenta de MariaDB de la web</td>
+<td>La cuenta puede operar sobre <code>hotel_perales</code>, pero no administrar el servidor MariaDB</td>
+</tr>
+<tr>
+<td>PA12</td>
+<td>Enviar una solicitud que incluya dos habitaciones para las mismas fechas</td>
+<td>Se crea una fila en <code>reservas</code> y dos filas en <code>detalle_reservas</code>, vinculadas a la misma solicitud</td>
+</tr>
+<tr>
+<td>PA13</td>
+<td>Intentar incluir dos veces la misma habitación en una solicitud</td>
+<td>La base de datos impide duplicar la combinación de reserva y habitación</td>
+</tr>
+<tr>
+<td>PA14</td>
+<td>Enviar el formulario sin seleccionar ninguna habitación</td>
+<td>La aplicación no guarda la solicitud y solicita seleccionar al menos una habitación</td>
+</tr>
+<tr>
+<td>PA15</td>
+<td>Consultar disponibilidad de una habitación con reserva confirmada y fechas solapadas</td>
+<td>La habitación aparece como no disponible y no se puede confirmar otra solicitud que la incluya</td>
+</tr>
+<tr>
+<td>PA16</td>
+<td>Consultar disponibilidad de una habitación con solicitud pendiente, rechazada o cancelada</td>
+<td>Esos estados no bloquean por sí solos la disponibilidad; solo una reserva confirmada bloquea las fechas</td>
+</tr>
+<tr>
+<td>PA17</td>
+<td>Intentar confirmar una solicitud con alguna habitación inactiva o en mantenimiento</td>
+<td>La aplicación impide la confirmación</td>
+</tr>
+</tbody>
+</table>
+<h2 id="74-pruebas-de-permisos-y-seguridad">7.4. Pruebas de permisos y seguridad</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prueba</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PS01</td>
+<td>Acceder a la carpeta compartida con una cuenta de Windows del grupo de recepción</td>
+<td>El acceso se permite solo a las carpetas autorizadas para recepción</td>
+</tr>
+<tr>
+<td>PS02</td>
+<td>Acceder a la carpeta compartida con una cuenta de Windows del grupo de dirección</td>
+<td>El acceso se permite solo a las carpetas autorizadas para dirección</td>
+</tr>
+<tr>
+<td>PS03</td>
+<td>Intentar acceder a una carpeta restringida con un usuario no autorizado</td>
+<td>El acceso se deniega</td>
+</tr>
+<tr>
+<td>PS04</td>
+<td>Iniciar sesión en <code>W10-TRABAJO</code> con cuentas estándar de Windows</td>
+<td>Los usuarios no disponen de privilegios administrativos innecesarios</td>
+</tr>
+<tr>
+<td>PS05</td>
+<td>Comprobar las GPO aplicadas a <code>W10-TRABAJO</code></td>
+<td>Se cumple la configuración de seguridad definida para el puesto y los usuarios</td>
+</tr>
+<tr>
+<td>PS06</td>
+<td>Revisar las reglas de Firewall de Windows y RRAS/NAT</td>
+<td>Solo se permiten los servicios y los flujos de red necesarios</td>
+</tr>
+<tr>
+<td>PS07</td>
+<td>Revisar registros de IIS y Visor de eventos</td>
+<td>Se registran accesos y eventos relevantes</td>
+</tr>
+<tr>
+<td>PS08</td>
+<td>Acceder a la web pública desde <code>W10-CLIENTE</code> mediante HTTPS</td>
+<td>El sitio público está disponible a través del túnel de Cloudflare</td>
+</tr>
+<tr>
+<td>PS09</td>
+<td>Intentar acceder a la zona administrativa desde la URL pública</td>
+<td>La zona administrativa no está publicada ni es accesible mediante el túnel</td>
+</tr>
+<tr>
+<td>PS10</td>
+<td>Comprobar que <code>W10-CLIENTE</code> no está unido al dominio ni conectado a <code>HOTEL-LAN</code></td>
+<td>El cliente utiliza una conexión externa independiente y no tiene interfaz en la LAN del hotel</td>
+</tr>
+<tr>
+<td>PS11</td>
+<td>Verificar el destino del túnel</td>
+<td><code>cloudflared</code> publica exclusivamente el sitio público de IIS</td>
+</tr>
+<tr>
+<td>PS12</td>
+<td>Revisar la exposición externa</td>
+<td>No se han abierto puertos entrantes ni se han publicado AD DS, DNS interno, SMB, MariaDB o administración remota</td>
+</tr>
+</tbody>
+</table>
+<h2 id="75-pruebas-de-copias-de-seguridad">7.5. Pruebas de copias de seguridad</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Prueba</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PC01</td>
+<td>Ejecutar el volcado de MariaDB</td>
+<td>Se genera un archivo de copia de la base de datos</td>
+</tr>
+<tr>
+<td>PC02</td>
+<td>Ejecutar la copia de archivos</td>
+<td>Se genera una copia de las carpetas seleccionadas</td>
+</tr>
+<tr>
+<td>PC03</td>
+<td>Restaurar la base de datos en una base de pruebas</td>
+<td>Los registros de ejemplo se recuperan correctamente</td>
+</tr>
+<tr>
+<td>PC04</td>
+<td>Comprobar la fecha y el tamaño de las copias</td>
+<td>La copia corresponde a la última ejecución correcta y no está vacía</td>
+</tr>
+</tbody>
+</table>
+<h2 id="76-registro-de-incidencias-y-resultados">7.6. Registro de incidencias y resultados</h2>
+<p>Durante las pruebas se mantendrá una tabla de seguimiento como la siguiente:</p>
+<table>
+<thead>
+<tr>
+<th>ID de prueba</th>
+<th>Fecha</th>
+<th>Resultado (correcto / incorrecto)</th>
+<th>Incidencia detectada</th>
+<th>Solución aplicada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PT01</td>
+<td>Pendiente</td>
+<td>Pendiente</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>PT03</td>
+<td>Pendiente</td>
+<td>Pendiente</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>PT08</td>
+<td>Pendiente</td>
+<td>Pendiente</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>PT09</td>
+<td>Pendiente</td>
+<td>Pendiente</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>PT10</td>
+<td>Pendiente</td>
+<td>Pendiente</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>PT11</td>
+<td>Pendiente</td>
+<td>Pendiente</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>PT12</td>
+<td>Pendiente</td>
+<td>Pendiente</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>PT13</td>
+<td>Pendiente</td>
+<td>Pendiente</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>PA04</td>
+<td>Pendiente</td>
+<td>Pendiente</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>PA07</td>
+<td>Pendiente</td>
+<td>Pendiente</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>PA12</td>
+<td>Pendiente</td>
+<td>Pendiente</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>PA15</td>
+<td>Pendiente</td>
+<td>Pendiente</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>PA16</td>
+<td>Pendiente</td>
+<td>Pendiente</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>PA17</td>
+<td>Pendiente</td>
+<td>Pendiente</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>PS08</td>
+<td>Pendiente</td>
+<td>Pendiente</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>PS09</td>
+<td>Pendiente</td>
+<td>Pendiente</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>PS12</td>
+<td>Pendiente</td>
+<td>Pendiente</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td>PC03</td>
+<td>Pendiente</td>
+<td>Pendiente</td>
+<td>-</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<p>Los resultados se completarán cuando las pruebas se hayan ejecutado realmente. No se marcará ninguna prueba como superada antes de disponer de la evidencia correspondiente.</p>
+<h2 id="77-observacion-sobre-el-entorno-de-laboratorio">7.7. Observación sobre el entorno de laboratorio</h2>
+<p>La documentación describe el diseño previsto; las direcciones IP y los parámetros podrán ajustarse a la configuración real del hipervisor, manteniendo la coherencia entre los tres equipos. La infraestructura tendrá exactamente tres máquinas virtuales: <code>SRV-HOTEL</code>, <code>W10-TRABAJO</code> y <code>W10-CLIENTE</code>. La única LAN interna será <code>HOTEL-LAN</code>. <code>SRV-HOTEL</code> ofrecerá DHCP y salida a Internet mediante RRAS/NAT al puesto de trabajo. <code>W10-TRABAJO</code> utilizará Windows 10 Pro, Enterprise o Education para unirse al dominio. <code>W10-CLIENTE</code> simulará un visitante doméstico: permanecerá fuera del dominio y de la LAN interna, y recibirá IP, puerta de enlace y DNS de un NAT independiente del hipervisor o de un router doméstico.</p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>

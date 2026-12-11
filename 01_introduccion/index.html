@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="../img/favicon.ico">
+        <title>Introducción - Proyecto Intermodular ASIR</title>
+        <link href="../css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/fontawesome.min.css" rel="stylesheet">
+        <link href="../css/brands.min.css" rel="stylesheet">
+        <link href="../css/solid.min.css" rel="stylesheet">
+        <link href="../css/v4-font-face.min.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+        <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" >
+        <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" disabled>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+        <script>hljs.highlightAll();</script> 
+    </head>
+
+    <body>
+        <div class="navbar fixed-top navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="..">Proyecto Intermodular ASIR</a>
+                <!-- Expander button -->
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Expanded navigation -->
+                <div id="navbar-collapse" class="navbar-collapse collapse">
+                        <!-- Main navigation -->
+                        <ul class="nav navbar-nav">
+                            <li class="nav-item">
+                                <a href=".." class="nav-link">Inicio</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="./" class="nav-link active" aria-current="page">Introducción</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../02_analisis_contexto/" class="nav-link">Análisis del contexto</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../03_alcance/" class="nav-link">Alcance</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../04_requisitos/" class="nav-link">Requisitos</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../05_matriz_trazabilidad/" class="nav-link">Matriz de trazabilidad</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../06_arquitectura_tecnica/" class="nav-link">Arquitectura técnica</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../07_plan_implementacion_y_pruebas/" class="nav-link">Plan de implementación</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../08_base_de_datos/" class="nav-link">Base de datos</a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="../09_tecnologias_arquitectura_y_desarrollo/" class="nav-link">Tecnologías, Arquitectura y Desarrollo</a>
+                            </li>
+                        </ul>
+
+                    <ul class="nav navbar-nav ms-md-auto">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link" data-bs-toggle="modal" data-bs-target="#mkdocs_search_modal">
+                                <i class="fa fa-search"></i> Search
+                            </a>
+                        </li>
+                            <li class="nav-item">
+                                <a rel="prev" href=".." class="nav-link">
+                                    <i class="fa fa-arrow-left"></i> Previous
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a rel="next" href="../02_analisis_contexto/" class="nav-link">
+                                    Next <i class="fa fa-arrow-right"></i>
+                                </a>
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                    <div class="col-md-3"><div class="navbar-expand-md bs-sidebar hidden-print affix" role="complementary">
+    <div class="navbar-header">
+        <button type="button" class="navbar-toggler collapsed" data-bs-toggle="collapse" data-bs-target="#toc-collapse" title="Table of Contents">
+            <span class="fa fa-angle-down"></span>
+        </button>
+    </div>
+
+    
+    <div id="toc-collapse" class="navbar-collapse collapse card bg-body-tertiary">
+        <ul class="nav flex-column">
+            
+            <li class="nav-item" data-bs-level="1"><a href="#1-introduccion" class="nav-link">1. Introducción</a>
+              <ul class="nav flex-column">
+            <li class="nav-item" data-bs-level="2"><a href="#11-titulo-del-reto" class="nav-link">1.1. Título del reto</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#12-contexto" class="nav-link">1.2. Contexto</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#13-problematica-o-necesidad" class="nav-link">1.3. Problemática o necesidad</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#14-objetivos" class="nav-link">1.4. Objetivos</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#15-interesados" class="nav-link">1.5. Interesados</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+            <li class="nav-item" data-bs-level="2"><a href="#16-fuentes-de-informacion-del-establecimiento" class="nav-link">1.6. Fuentes de información del establecimiento</a>
+              <ul class="nav flex-column">
+              </ul>
+            </li>
+              </ul>
+            </li>
+        </ul>
+    </div>
+</div></div>
+                    <div class="col-md-9" role="main">
+
+<h1 id="1-introduccion">1. Introducción</h1>
+<h2 id="11-titulo-del-reto">1.1. Título del reto</h2>
+<p>Diseño e implementación de una infraestructura informática virtualizada y una plataforma web para apoyar la gestión de reservas del Hotel Perales de Talavera de la Reina.</p>
+<h2 id="12-contexto">1.2. Contexto</h2>
+<p>El Hotel Perales es un establecimiento hotelero situado en la Avenida Pío XII, 3, 45600, Talavera de la Reina (Toledo). En su página web oficial publica información general del alojamiento, sus instalaciones, los datos de contacto y la información necesaria para solicitar una reserva. El establecimiento indica que las reservas deben realizarse por teléfono y que no se reservan habitaciones online. También facilita el teléfono 925 803 900 y el correo electrónico de contacto para consultas y reservas (<a href="https://www.hotelperales.es/">web oficial</a>; <a href="https://www.hotelperales.es/reservas-hotel-perales-talavera">página de reservas</a>; <a href="https://www.hotelperales.es/localizacion-y-contacto-hotel-perales-talavera">localización y contacto</a>).</p>
+<p>La presencia de una web informativa permite consultar datos básicos del hotel, pero no ofrece al visitante un proceso propio para consultar disponibilidad y enviar una solicitud de reserva online. Por tanto, existe una oportunidad de mejora en el canal digital de atención al cliente.</p>
+<p>Según las observaciones iniciales facilitadas para este proyecto, parte de la gestión administrativa y económica se apoya en anotaciones y registros manuales, entre ellos un libro de cuentas. Esta información se utilizará como punto de partida académico y deberá contrastarse directamente con el establecimiento antes de considerarla una descripción exhaustiva de sus procedimientos internos.</p>
+<p>El proyecto plantea una solución de laboratorio que permita estudiar cómo una infraestructura centralizada y una aplicación web podrían facilitar la gestión de solicitudes de reserva y la organización de la información. No se realizará una conexión con los sistemas reales del Hotel Perales ni se modificarán sus servicios actuales.</p>
+<h2 id="13-problematica-o-necesidad">1.3. Problemática o necesidad</h2>
+<p>La página oficial del Hotel Perales indica expresamente que no se realizan reservas online y dirige al usuario al teléfono o al correo electrónico para solicitar información y reservar. La web desempeña, por tanto, una función principalmente informativa y de contacto, sin un formulario o motor propio de reserva disponible para el visitante (<a href="https://www.hotelperales.es/reservas-hotel-perales-talavera">reservas del Hotel Perales</a>).</p>
+<p>Además, de acuerdo con las observaciones iniciales aportadas para el proyecto, determinadas tareas de registro y control se realizan mediante documentación y anotaciones manuales, incluido un libro de cuentas. La combinación de procedimientos manuales y ausencia de un canal propio de solicitud online puede dificultar la consulta centralizada, la actualización de los datos y el seguimiento de las solicitudes.</p>
+<p>La necesidad que aborda el proyecto es diseñar una solución que permita:</p>
+<ul>
+<li>Centralizar los datos de clientes, habitaciones y solicitudes de reserva.</li>
+<li>Facilitar que un visitante envíe una solicitud de reserva desde una página web accesible desde Internet durante las demostraciones.</li>
+<li>Proporcionar al personal una zona de administración con perfiles diferenciados de recepción y dirección.</li>
+<li>Administrar las cuentas de Windows mediante Active Directory y las cuentas de acceso web mediante <code>usuarios_web</code>, manteniendo separados ambos mecanismos de autenticación.</li>
+<li>Utilizar un único puesto Windows 10 compartido por los distintos perfiles del personal, sin crear una máquina virtual por departamento.</li>
+<li>Asignar automáticamente la configuración IP al puesto interno mediante DHCP y proporcionar al puesto de trabajo salida a Internet a través del servidor. El cliente externo utilizará la conexión a Internet de su propio hogar o del NAT independiente del hipervisor durante la simulación.</li>
+<li>Aislar el cliente de pruebas de la red interna del hotel y proteger la información mediante permisos, políticas de seguridad y copias de respaldo.</li>
+</ul>
+<p>La solución será una simulación académica. No se presupone que el hotel carezca de cualquier otro sistema informático interno: el análisis se limita a la información pública consultada y a las observaciones iniciales indicadas para este trabajo.</p>
+<h2 id="14-objetivos">1.4. Objetivos</h2>
+<h3 id="objetivo-general">Objetivo general</h3>
+<p>Diseñar e implementar, en un entorno virtualizado de laboratorio, una infraestructura de tres máquinas virtuales: un servidor Windows Server 2022, un puesto Windows 10 para el personal y un cliente Windows 10 para las comprobaciones finales. El servidor centralizará los servicios de red y dominio y alojará una plataforma web con base de datos para gestionar solicitudes de reserva del Hotel Perales.</p>
+<h3 id="objetivos-especificos">Objetivos específicos</h3>
+<ol>
+<li>Diseñar una única red LAN interna (<code>HOTEL-LAN</code>) para el servidor y el puesto del personal, además de la conexión WAN/NAT del servidor y una conexión externa independiente para simular a un cliente doméstico.</li>
+<li>Instalar y configurar Windows Server 2022 con una dirección IP fija en <code>HOTEL-LAN</code> y una interfaz WAN conectada a la red NAT del hipervisor.</li>
+<li>Implementar Active Directory Domain Services para centralizar las cuentas de Windows y unir al dominio el único puesto de trabajo interno.</li>
+<li>Configurar DNS y un único ámbito DHCP para <code>HOTEL-LAN</code>. Configurar RRAS/NAT para que el puesto interno pueda salir a Internet a través de Windows Server.</li>
+<li>Unir al dominio <code>W10-TRABAJO</code> y probar desde ese mismo equipo distintas cuentas de Windows y los perfiles de aplicación <code>recepcion</code> y <code>direccion</code> de <code>usuarios_web</code>, con permisos diferentes.</li>
+<li>Configurar <code>W10-CLIENTE</code> como simulación de un usuario doméstico: fuera del dominio y de <code>HOTEL-LAN</code>, con acceso independiente a Internet mediante NAT del hipervisor. Desde ese equipo se visitará la URL HTTPS pública de Cloudflare para consultar la web y enviar formularios.</li>
+<li>Configurar IIS como servidor web.</li>
+<li>Instalar PHP para ejecutar la aplicación web y MariaDB como sistema gestor de bases de datos.</li>
+<li>Desarrollar o configurar una web que permita consultar información de habitaciones y enviar solicitudes de reserva, pudiendo incluir una o varias habitaciones para las mismas fechas.</li>
+<li>Crear una zona de administración protegida para consultar y gestionar los datos autorizados, con permisos diferentes para recepción y dirección, accesible únicamente desde la red interna.</li>
+<li>Configurar un recurso compartido de archivos con permisos asignados mediante grupos.</li>
+<li>Aplicar medidas de seguridad mediante directivas de grupo, permisos, firewall, protección antimalware y contraseñas seguras.</li>
+<li>Establecer copias de seguridad de la base de datos y de los archivos importantes y comprobar su restauración.</li>
+<li>Registrar y revisar los eventos y los registros de acceso relevantes.</li>
+<li>Realizar una demostración de acceso a la web pública desde el equipo externo mediante un túnel HTTPS temporal, sin publicar los servicios internos.</li>
+<li>Documentar la instalación, configuración, pruebas e incidencias de la infraestructura.</li>
+</ol>
+<h2 id="15-interesados">1.5. Interesados</h2>
+<p>Los principales interesados del proyecto son las personas que participan en la gestión del hotel, utilizan el sistema o tienen relación con su desarrollo y mantenimiento.</p>
+<table>
+<thead>
+<tr>
+<th>Interesado</th>
+<th>Relación con el proyecto</th>
+<th>Necesidad principal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dirección o propiedad del hotel</td>
+<td>Beneficiario potencial de la solución</td>
+<td>Mejorar la organización y el seguimiento de las solicitudes de reserva</td>
+</tr>
+<tr>
+<td>Personal de recepción</td>
+<td>Usuario interno de la solución</td>
+<td>Consultar y gestionar solicitudes y datos de clientes</td>
+</tr>
+<tr>
+<td>Dirección o administración</td>
+<td>Usuario interno de la solución</td>
+<td>Consultar información administrativa y documentación autorizada</td>
+</tr>
+<tr>
+<td>Clientes del hotel</td>
+<td>Usuarios de la web propuesta</td>
+<td>Consultar información y enviar solicitudes de reserva online</td>
+</tr>
+<tr>
+<td>Responsable del proyecto</td>
+<td>Diseño, configuración y documentación</td>
+<td>Desarrollar y justificar la solución técnica</td>
+</tr>
+<tr>
+<td>Administrador del sistema</td>
+<td>Administración de la infraestructura</td>
+<td>Mantener usuarios, equipos, servicios, permisos y copias de seguridad</td>
+</tr>
+</tbody>
+</table>
+<h2 id="16-fuentes-de-informacion-del-establecimiento">1.6. Fuentes de información del establecimiento</h2>
+<ul>
+<li><a href="https://www.hotelperales.es/">Web oficial del Hotel Perales</a>.</li>
+<li><a href="https://www.hotelperales.es/reservas-hotel-perales-talavera">Información de reservas</a>.</li>
+<li><a href="https://www.hotelperales.es/localizacion-y-contacto-hotel-perales-talavera">Localización y contacto</a>.</li>
+</ul>
+<p>La información pública de dirección, teléfono y procedimiento de reserva se ha consultado el 7 de diciembre de 2026. Las observaciones sobre los registros manuales y el libro de cuentas proceden de la información inicial facilitada para el proyecto, no de la web pública.</p></div>
+            </div>
+        </div>
+
+        <footer class="col-md-12">
+            <hr>
+            <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a>.</p>
+        </footer>
+        <script src="../js/bootstrap.bundle.min.js"></script>
+        <script>
+            var base_url = "..",
+                shortcuts = {"help": 191, "next": 78, "previous": 80, "search": 83};
+        </script>
+        <script src="../js/base.js"></script>
+        <script src="../search/main.js"></script>
+
+        <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="searchModalLabel">Search</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>From here you can search these documents. Enter your search terms below.</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" placeholder="Search..." id="mkdocs-search-query" title="Type search term here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No results found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div><div class="modal" id="mkdocs_keyboard_modal" tabindex="-1" role="dialog" aria-labelledby="keyboardModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="keyboardModalLabel">Keyboard Shortcuts</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th style="width: 20%;">Keys</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="help shortcut"><kbd>?</kbd></td>
+                    <td>Open this help</td>
+                  </tr>
+                  <tr>
+                    <td class="next shortcut"><kbd>n</kbd></td>
+                    <td>Next page</td>
+                  </tr>
+                  <tr>
+                    <td class="prev shortcut"><kbd>p</kbd></td>
+                    <td>Previous page</td>
+                  </tr>
+                  <tr>
+                    <td class="search shortcut"><kbd>s</kbd></td>
+                    <td>Search</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+    </body>
+</html>
