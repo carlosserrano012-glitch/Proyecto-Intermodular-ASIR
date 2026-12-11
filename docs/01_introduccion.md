@@ -24,10 +24,11 @@ La necesidad que aborda el proyecto es diseñar una solución que permita:
 
 - Centralizar los datos de clientes, habitaciones y solicitudes de reserva.
 - Facilitar que un visitante envíe una solicitud de reserva desde una página web accesible desde Internet durante las demostraciones.
-- Proporcionar al personal una zona de administración para revisar y actualizar las solicitudes.
-- Organizar los usuarios y equipos internos mediante Active Directory.
-- Separar los equipos de trabajo internos del equipo que simula el acceso de un cliente externo.
-- Proteger la información mediante permisos, políticas de seguridad y copias de respaldo.
+- Proporcionar al personal una zona de administración con perfiles diferenciados de recepción y dirección.
+- Administrar las cuentas de Windows mediante Active Directory y las cuentas de acceso web mediante `usuarios_web`, manteniendo separados ambos mecanismos de autenticación.
+- Utilizar un único puesto Windows 10 compartido por los distintos perfiles del personal, sin crear una máquina virtual por departamento.
+- Asignar automáticamente la configuración IP al puesto interno mediante DHCP y proporcionar al puesto de trabajo salida a Internet a través del servidor. El cliente externo utilizará la conexión a Internet de su propio hogar o del NAT independiente del hipervisor durante la simulación.
+- Aislar el cliente de pruebas de la red interna del hotel y proteger la información mediante permisos, políticas de seguridad y copias de respaldo.
 
 La solución será una simulación académica. No se presupone que el hotel carezca de cualquier otro sistema informático interno: el análisis se limita a la información pública consultada y a las observaciones iniciales indicadas para este trabajo.
 
@@ -35,20 +36,20 @@ La solución será una simulación académica. No se presupone que el hotel care
 
 ### Objetivo general
 
-Diseñar e implementar, en un entorno virtualizado de laboratorio, una infraestructura formada por un servidor Windows Server 2022 y tres equipos Windows 10, que centralice la administración de usuarios y equipos internos y aloje una plataforma web con base de datos para gestionar solicitudes de reserva del Hotel Perales.
+Diseñar e implementar, en un entorno virtualizado de laboratorio, una infraestructura de tres máquinas virtuales: un servidor Windows Server 2022, un puesto Windows 10 para el personal y un cliente Windows 10 para las comprobaciones finales. El servidor centralizará los servicios de red y dominio y alojará una plataforma web con base de datos para gestionar solicitudes de reserva del Hotel Perales.
 
 ### Objetivos específicos
 
-1. Diseñar una red de laboratorio que separe los equipos internos del equipo que simula el acceso de un cliente externo.
-2. Instalar y configurar Windows Server 2022 con una dirección IP fija en la red interna.
-3. Implementar Active Directory Domain Services para centralizar las cuentas del personal y la administración de los equipos internos.
-4. Configurar DNS y, si la red interna de laboratorio lo requiere, DHCP.
-5. Unir al dominio los equipos Windows 10 destinados a recepción y dirección/administración.
-6. Configurar un tercer equipo Windows 10 como cliente externo, sin pertenencia al dominio, para probar el acceso público a la web.
+1. Diseñar una única red LAN interna (`HOTEL-LAN`) para el servidor y el puesto del personal, además de la conexión WAN/NAT del servidor y una conexión externa independiente para simular a un cliente doméstico.
+2. Instalar y configurar Windows Server 2022 con una dirección IP fija en `HOTEL-LAN` y una interfaz WAN conectada a la red NAT del hipervisor.
+3. Implementar Active Directory Domain Services para centralizar las cuentas de Windows y unir al dominio el único puesto de trabajo interno.
+4. Configurar DNS y un único ámbito DHCP para `HOTEL-LAN`. Configurar RRAS/NAT para que el puesto interno pueda salir a Internet a través de Windows Server.
+5. Unir al dominio `W10-TRABAJO` y probar desde ese mismo equipo distintas cuentas de Windows y los perfiles de aplicación `recepcion` y `direccion` de `usuarios_web`, con permisos diferentes.
+6. Configurar `W10-CLIENTE` como simulación de un usuario doméstico: fuera del dominio y de `HOTEL-LAN`, con acceso independiente a Internet mediante NAT del hipervisor. Desde ese equipo se visitará la URL HTTPS pública de Cloudflare para consultar la web y enviar formularios.
 7. Configurar IIS como servidor web.
 8. Instalar PHP para ejecutar la aplicación web y MariaDB como sistema gestor de bases de datos.
 9. Desarrollar o configurar una web que permita consultar información de habitaciones y enviar solicitudes de reserva, pudiendo incluir una o varias habitaciones para las mismas fechas.
-10. Crear una zona de administración protegida para consultar y actualizar clientes, habitaciones y solicitudes, accesible únicamente desde la red interna.
+10. Crear una zona de administración protegida para consultar y gestionar los datos autorizados, con permisos diferentes para recepción y dirección, accesible únicamente desde la red interna.
 11. Configurar un recurso compartido de archivos con permisos asignados mediante grupos.
 12. Aplicar medidas de seguridad mediante directivas de grupo, permisos, firewall, protección antimalware y contraseñas seguras.
 13. Establecer copias de seguridad de la base de datos y de los archivos importantes y comprobar su restauración.
@@ -76,4 +77,3 @@ Los principales interesados del proyecto son las personas que participan en la g
 - [Localización y contacto](https://www.hotelperales.es/localizacion-y-contacto-hotel-perales-talavera).
 
 La información pública de dirección, teléfono y procedimiento de reserva se ha consultado el 7 de diciembre de 2026. Las observaciones sobre los registros manuales y el libro de cuentas proceden de la información inicial facilitada para el proyecto, no de la web pública.
-
