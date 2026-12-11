@@ -9,18 +9,19 @@ La matriz de trazabilidad permite relacionar los requisitos definidos para el pr
 | RF03 | Registrar y modificar habitaciones | Funcional | ✓ | - | ✓ | - | - |
 | RF04 | Consultar disponibilidad de una o varias habitaciones | Funcional | ✓ | - | ✓ | ✓ | - |
 | RF05 | Enviar solicitudes de reserva con una o varias habitaciones | Funcional | ✓ | - | ✓ | ✓ | ✓ |
-| RF06 | Consultar, modificar y cancelar solicitudes | Funcional | ✓ | - | ✓ | ✓ | ✓ |
+| RF06 | Consultar solicitudes y actualizar sus estados | Funcional | ✓ | - | ✓ | ✓ | ✓ |
 | RF07 | Almacenar clientes, habitaciones, reservas, detalles y usuarios web en MariaDB | Funcional | ✓ | ✓ | ✓ | - | ✓ |
 | RF08 | Disponer de plataforma web accesible desde navegador | Funcional | - | ✓ | ✓ | ✓ | ✓ |
 | RF09 | Disponer de zona de administración interna protegida | Funcional | ✓ | ✓ | ✓ | ✓ | ✓ |
 | RF10 | Realizar copias de seguridad y restauración | Funcional | ✓ | ✓ | - | - | ✓ |
 | RF11 | Administrar usuarios, grupos y equipos con AD | Funcional | - | ✓ | - | ✓ | ✓ |
-| RF12 | Unir recepción y dirección al dominio e iniciar sesión | Funcional | - | ✓ | - | ✓ | ✓ |
+| RF12 | Unir el único puesto interno Windows 10 al dominio y probar cuentas de personal | Funcional | - | ✓ | - | ✓ | ✓ |
 | RF13 | Acceder a carpeta compartida con permisos por grupos | Funcional | - | ✓ | - | ✓ | ✓ |
 | RF14 | Consultar registros de acceso y eventos | Funcional | - | ✓ | - | - | ✓ |
-| RF15 | Acceder a la web pública desde el equipo externo | Funcional | - | - | ✓ | ✓ | ✓ |
+| RF15 | Acceder a la web pública desde el cliente de pruebas | Funcional | - | - | ✓ | ✓ | ✓ |
 | RF16 | Incluir varias habitaciones en una misma solicitud | Funcional | ✓ | - | ✓ | - | - |
-| RNF01 | Utilizar cuatro máquinas virtuales Windows | No funcional | - | ✓ | - | ✓ | - |
+| RF17 | Aplicar permisos diferentes a los roles recepción y dirección de `usuarios_web` | Funcional | ✓ | - | ✓ | - | ✓ |
+| RNF01 | Utilizar tres máquinas virtuales: servidor, puesto de trabajo y cliente de pruebas | No funcional | - | ✓ | - | ✓ | - |
 | RNF02 | Instalar los servicios directamente en Windows Server | No funcional | - | ✓ | ✓ | ✓ | ✓ |
 | RNF03 | Acceder a la plataforma desde un navegador | No funcional | - | - | ✓ | ✓ | ✓ |
 | RNF04 | Proteger la información mediante medidas de seguridad | No funcional | ✓ | ✓ | ✓ | - | ✓ |
@@ -28,17 +29,19 @@ La matriz de trazabilidad permite relacionar los requisitos definidos para el pr
 | RNF06 | Disponer de copias de seguridad y pruebas de restauración | No funcional | ✓ | ✓ | - | - | ✓ |
 | RNF07 | Mantener la documentación mediante control de versiones | No funcional | - | ✓ | ✓ | - | ✓ |
 | RNF08 | Utilizar datos ficticios en las pruebas | No funcional | ✓ | - | ✓ | - | ✓ |
-| RNF09 | Separar los equipos internos del equipo externo | No funcional | - | ✓ | - | ✓ | ✓ |
+| RNF09 | Mantener una sola LAN interna para el trabajo y al cliente externo fuera de ella | No funcional | - | ✓ | - | ✓ | ✓ |
 | RNF10 | Publicar temporalmente solo la web pública | No funcional | - | ✓ | ✓ | ✓ | ✓ |
-| RN01 | Conectar servidor, recepción y dirección a HOTEL-LAN | Red | - | ✓ | - | ✓ | ✓ |
-| RN02 | Configurar IP fija interna en el servidor | Red | - | ✓ | - | ✓ | - |
-| RN03 | Configurar DNS de los equipos internos hacia el controlador de dominio | Red | - | ✓ | - | ✓ | ✓ |
+| RN01 | Conectar servidor y puesto interno a la única red HOTEL-LAN; cliente externo mediante NAT independiente | Red | - | ✓ | - | ✓ | ✓ |
+| RN02 | Configurar IP fija en las interfaces internas del servidor | Red | - | ✓ | - | ✓ | - |
+| RN03 | Configurar DNS interno para el puesto; DNS externo proporcionado por el NAT independiente al cliente | Red | - | ✓ | - | ✓ | ✓ |
 | RN04 | Resolver el dominio y el nombre interno de la web | Red | - | ✓ | ✓ | ✓ | - |
 | RN05 | Limitar los puertos a los servicios necesarios | Red | - | ✓ | ✓ | ✓ | ✓ |
-| RN06 | Evitar conflictos al configurar DHCP en HOTEL-LAN | Red | - | ✓ | - | ✓ | ✓ |
+| RN06 | Instalar, autorizar y configurar un único ámbito DHCP para HOTEL-LAN | Red | - | ✓ | - | ✓ | ✓ |
 | RN07 | Probar conectividad y resolución de nombres | Red | - | ✓ | ✓ | ✓ | ✓ |
-| RN08 | Mantener el equipo externo en NAT independiente | Red | - | ✓ | - | ✓ | ✓ |
-| RN09 | Permitir conectividad saliente del servidor para el túnel | Red | - | ✓ | - | ✓ | ✓ |
+| RN08 | Mantener el cliente externo fuera del dominio y de HOTEL-LAN; acceder a la web mediante HTTPS público | Red | - | ✓ | - | ✓ | ✓ |
+| RN09 | Proporcionar conectividad WAN al servidor para Internet y el túnel de Cloudflare | Red | - | ✓ | - | ✓ | ✓ |
+| RN10 | Proporcionar salida a Internet mediante RRAS/NAT desde HOTEL-LAN al puesto de trabajo | Red | - | ✓ | - | ✓ | ✓ |
+| RN11 | Publicar solo la web pública mediante el túnel HTTPS; no exponer servicios internos | Red | - | ✓ | ✓ | ✓ | ✓ |
 | RS01 | Aplicar permisos mínimos necesarios | Seguridad | ✓ | ✓ | ✓ | - | ✓ |
 | RS02 | Separar cuentas administrativas y cotidianas | Seguridad | - | ✓ | - | - | ✓ |
 | RS03 | Aplicar políticas de contraseñas y bloqueo | Seguridad | - | ✓ | - | - | ✓ |
@@ -50,4 +53,5 @@ La matriz de trazabilidad permite relacionar los requisitos definidos para el pr
 | RS09 | Verificar copias y restauración | Seguridad | ✓ | ✓ | - | - | ✓ |
 | RS10 | Evitar publicar credenciales o datos reales | Seguridad | ✓ | ✓ | ✓ | - | ✓ |
 | RS11 | No publicar servicios internos mediante el túnel | Seguridad | - | ✓ | ✓ | ✓ | ✓ |
-| RS12 | Mantener el cliente externo fuera del dominio y de los recursos internos | Seguridad | - | ✓ | - | ✓ | ✓ |
+| RS12 | Mantener W10-CLIENTE fuera del dominio y acceder solo a la web pública mediante HTTPS | Seguridad | - | ✓ | - | ✓ | ✓ |
+| RS13 | Permitir DHCP e Internet al cliente, bloquear los servicios no necesarios del servidor y el tráfico entre las dos LAN en ambos sentidos | Seguridad | - | ✓ | - | ✓ | ✓ |
