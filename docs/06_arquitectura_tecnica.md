@@ -10,7 +10,7 @@ La arquitectura definitiva se plantea para un laboratorio académico formado por
 
 La infraestructura del hotel tendrá **una única red LAN interna**, denominada `HOTEL-LAN`, que conectará `SRV-HOTEL` y `W10-TRABAJO`. El servidor dispondrá de una segunda interfaz WAN conectada a la red NAT del hipervisor para acceder a Internet. La tercera máquina, `W10-CLIENTE`, utilizará su propia conexión NAT independiente del hipervisor, simulando el router y la conexión a Internet de un domicilio. No existirá una segunda LAN del hotel para los clientes.
 
-![Diagrama de red de tres máquinas virtuales con una única LAN interna y cliente externo](assets/img/Diagrama_red_3VM_una_LAN.png)
+![Diagrama de red de tres máquinas virtuales con una única LAN interna y cliente externo](https://raw.githubusercontent.com/carlosserrano012-glitch/Proyecto-Intermodular-ASIR/main/assets/img/Diagrama_red_3VM_una_LAN.png)
 
 El puesto `W10-TRABAJO` recibirá su dirección IP, puerta de enlace y DNS del servicio DHCP de Windows Server dentro de `HOTEL-LAN`. Cuando acceda a Internet, enviará el tráfico a `SRV-HOTEL`, que realizará NAT hacia su interfaz WAN mediante RRAS. En cambio, `W10-CLIENTE` recibirá su configuración de red desde el NAT independiente del hipervisor (o, en un caso real, desde el router doméstico) y accederá directamente a Internet por esa conexión, sin pasar por `SRV-HOTEL`.
 
