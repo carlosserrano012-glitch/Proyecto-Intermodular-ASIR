@@ -14,34 +14,37 @@ Las principales funcionalidades serán:
 - Actualización del estado de una solicitud: pendiente, confirmada, rechazada o cancelada.
 - Acceso a una zona de administración protegida y disponible únicamente desde la red interna.
 - Almacenamiento centralizado de la información en MariaDB.
-- Administración centralizada de usuarios y equipos internos mediante Active Directory.
+- Administración centralizada de cuentas de Windows mediante Active Directory y de perfiles de aplicación mediante `usuarios_web`.
+- Utilización de un único puesto Windows 10 por el personal, desde el que se probarán los permisos diferenciados de recepción y dirección.
 - Acceso controlado a documentación compartida.
-- Acceso de prueba a la web pública desde un equipo que no pertenece al dominio y se encuentra en otra red.
+- Asignación automática de IP, puerta de enlace y DNS mediante DHCP al puesto de trabajo de la única red interna `HOTEL-LAN`.
+- Enrutamiento y NAT en Windows Server para proporcionar salida a Internet al puesto interno. El cliente externo utilizará una conexión propia a Internet, independiente de la red del hotel.
+- Acceso de prueba a la web pública desde un equipo que no pertenece al dominio.
 - Configuración de servicios de red, medidas de seguridad y copias de respaldo.
 
 La aplicación será una demostración académica. El envío de un formulario generará una solicitud pendiente; no confirmará automáticamente la disponibilidad ni realizará una reserva real en los sistemas del Hotel Perales. Una solicitud podrá incluir varias habitaciones, que compartirán las mismas fechas de entrada y salida.
 
 ## 3.2. Alcance técnico
 
-La infraestructura estará formada por cuatro máquinas virtuales:
+La infraestructura estará formada por **tres máquinas virtuales**:
 
-1. **Windows Server 2022 (`SRV-HOTEL`):** alojará Active Directory Domain Services, DNS, DHCP si procede, IIS, PHP, MariaDB, los recursos compartidos y los mecanismos de copia de seguridad. También ejecutará `cloudflared` cuando se realice la demostración externa.
-2. **Windows 10 Pro (`W10-RECEPCION`):** equipo del personal de recepción, unido al dominio y utilizado para gestionar solicitudes y probar los recursos internos.
-3. **Windows 10 Pro (`W10-DIRECCION`):** equipo de dirección/administración, unido al dominio y utilizado para consultar información y probar permisos diferenciados.
-4. **Windows 10 (`W10-CLIENTE`):** equipo externo, conectado a una red NAT independiente, no unido al dominio y utilizado para acceder a la web pública desde Internet.
+1. **Windows Server 2022 (`SRV-HOTEL`):** alojará Active Directory Domain Services, DNS, DHCP, RRAS/NAT, IIS, PHP, MariaDB, los recursos compartidos y los mecanismos de copia de seguridad. Dispondrá de una interfaz interna conectada a `HOTEL-LAN` y una interfaz WAN conectada a NAT del hipervisor. También ejecutará `cloudflared` durante la demostración externa.
+2. **Windows 10 Pro (`W10-TRABAJO`):** único puesto interno del personal, unido al dominio. Desde él se probarán las cuentas de Windows y los perfiles de aplicación `recepcion` y `direccion` de `usuarios_web`, con permisos diferenciados.
+3. **Windows 10 (`W10-CLIENTE`):** equipo de pruebas que simulará a una persona que visita la web desde su casa. Permanecerá fuera del dominio y de `HOTEL-LAN`; utilizará una conexión NAT independiente del hipervisor (o una red física externa) y accederá a la web pública mediante la URL HTTPS del túnel de Cloudflare. Su dirección IP y puerta de enlace no serán proporcionadas por `SRV-HOTEL`.
 
 Se configurarán los siguientes servicios y componentes:
 
-- **AD DS:** dominio, unidades organizativas, usuarios, grupos y los dos equipos internos.
-- **DNS:** resolución interna del dominio y del nombre de la web.
-- **DHCP:** opcional, solo para la red interna `HOTEL-LAN` y si no existe otro servidor DHCP en esa red. El equipo externo obtendrá su configuración de red de su propia red NAT.
+- **AD DS:** dominio, unidades organizativas, usuarios, grupos y el único equipo interno `W10-TRABAJO`.
+- **DNS:** resolución interna del dominio y del nombre de la web; `W10-TRABAJO` usará el DNS del servidor y el cliente aislado utilizará DNS público.
+- **DHCP:** asignación automática de parámetros de red al equipo `W10-TRABAJO` mediante un único ámbito para `HOTEL-LAN`. `W10-CLIENTE` recibirá su configuración de red desde el NAT del hipervisor o del router doméstico simulado, no desde el servicio DHCP del hotel.
 - **IIS + PHP:** publicación y ejecución separada de la web pública y de la zona interna de administración.
-- **MariaDB:** base de datos de la aplicación, accesible desde el servidor y no publicada en Internet.
+- **MariaDB:** base de datos de la aplicación, con clientes, habitaciones, solicitudes, detalles y cuentas `usuarios_web`; accesible desde el servidor y no publicada en Internet.
 - **SMB:** carpeta compartida con permisos por grupos para recepción y dirección/administración.
 - **Directivas de grupo (GPO):** políticas de contraseñas, bloqueo de sesión y restricciones básicas de seguridad para los equipos del dominio.
 - **Firewall de Windows y Microsoft Defender:** protección del servidor y de los equipos cliente.
+- **RRAS/NAT:** enrutamiento y traducción de direcciones desde `HOTEL-LAN` hacia la interfaz WAN, para que el puesto interno pueda acceder a Internet. El cliente externo no utilizará RRAS/NAT del hotel; llegará únicamente al sitio público a través del túnel HTTPS de Cloudflare.
 - **Copias de seguridad:** copia programada de la base de datos y de los archivos relevantes.
-- **Cloudflare Quick Tunnel:** publicación temporal de la web pública mediante HTTPS durante la demostración desde `W10-CLIENTE` u otra red externa.
+- **Cloudflare Quick Tunnel:** publicación temporal de la web pública mediante HTTPS durante la demostración desde `W10-CLIENTE`.
 
 Los servicios se instalarán directamente en Windows Server 2022. No se utilizará Docker en esta versión del proyecto, ya que el diseño se basa en los roles y servicios de Windows Server.
 
@@ -54,29 +57,31 @@ El proyecto se desarrollará durante el periodo establecido para el Proyecto Int
 Las principales fases serán:
 
 1. Análisis de la situación y definición de requisitos.
-2. Diseño de las cuatro máquinas virtuales y de las redes interna y externa.
-3. Instalación y configuración inicial de Windows Server 2022.
-4. Instalación de AD DS y DNS; configuración de DHCP si procede.
-5. Creación de usuarios, grupos, unidades organizativas y directivas.
-6. Unión de los equipos `W10-RECEPCION` y `W10-DIRECCION` al dominio.
-7. Configuración de `W10-CLIENTE` en una red NAT independiente y comprobación de que no pertenece al dominio.
-8. Instalación de IIS, PHP y MariaDB.
-9. Creación de la base de datos y de la aplicación web pública y administrativa.
-10. Configuración de recursos compartidos y permisos diferenciados.
-11. Aplicación de medidas de seguridad y copias de respaldo.
-12. Configuración del túnel HTTPS temporal y prueba desde la red externa.
-13. Pruebas de funcionamiento, permisos, conectividad y restauración.
-14. Documentación final y preparación de la defensa.
+2. Diseño de las tres máquinas virtuales, de la única red interna `HOTEL-LAN` y de las conexiones WAN/NAT independientes del servidor y del cliente externo.
+3. Instalación y configuración inicial de Windows Server 2022 y de sus dos interfaces de red: `HOTEL-LAN` y WAN/NAT.
+4. Instalación de AD DS y DNS; creación del dominio y configuración de DNS.
+5. Instalación y autorización de DHCP; creación de un único ámbito para `HOTEL-LAN`.
+6. Instalación de RRAS y configuración de NAT para dar salida a Internet al puesto interno a través de la interfaz WAN.
+7. Creación de usuarios, grupos, unidades organizativas y directivas.
+8. Unión de `W10-TRABAJO` al dominio y prueba de las cuentas del personal.
+9. Configuración de `W10-CLIENTE` con NAT independiente del hipervisor y comprobación de acceso a Internet y a la URL pública de Cloudflare, simulando a un visitante doméstico.
+10. Instalación de IIS, PHP y MariaDB.
+11. Creación de la base de datos y de la aplicación web pública y administrativa.
+12. Configuración de recursos compartidos y permisos diferenciados.
+13. Aplicación de medidas de seguridad y copias de respaldo.
+14. Configuración del túnel HTTPS temporal y prueba desde `W10-CLIENTE`.
+15. Pruebas de funcionamiento, permisos, conectividad, DHCP, NAT y restauración.
+16. Documentación final y preparación de la defensa.
 
 ## 3.4. Recursos necesarios
 
 Para desarrollar el proyecto serán necesarios los siguientes recursos:
 
-- Un equipo informático capaz de ejecutar cuatro máquinas virtuales con recursos suficientes.
+- Un equipo informático capaz de ejecutar tres máquinas virtuales con recursos suficientes.
 - Un hipervisor de virtualización.
 - Una máquina virtual con Windows Server 2022.
-- Dos máquinas virtuales con Windows 10 Pro, Enterprise o Education para recepción y dirección/administración.
-- Una máquina virtual con Windows 10 para simular el cliente externo; no necesita unirse al dominio.
+- Una máquina virtual con Windows 10 Pro, Enterprise o Education para el puesto compartido `W10-TRABAJO`, que se unirá al dominio.
+- Una máquina virtual con Windows 10 para `W10-CLIENTE`; permanecerá fuera del dominio y utilizará una conexión NAT independiente del hipervisor, sin conectarse a `HOTEL-LAN`.
 - Active Directory Domain Services y DNS.
 - IIS y PHP para la aplicación web.
 - MariaDB como sistema gestor de bases de datos.
